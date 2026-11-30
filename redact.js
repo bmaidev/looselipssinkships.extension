@@ -194,7 +194,7 @@
         <span class="file-icon">${icon}</span>
         <div class="file-info">
           <div class="file-name">${escapeHtml(f.file.name)}</div>
-          <div class="file-meta">${escapeHtml(f.contentType.toUpperCase())} &middot; ${formatSize(f.file.size)}</div>
+          <div class="file-meta">${escapeHtml(f.contentType.toUpperCase())} &middot; ${escapeHtml(formatSize(f.file.size))}</div>
           ${f.status === 'processing' ? '<div class="file-progress" role="progressbar" aria-label="Processing ' + escapeHtml(f.file.name) + '"><div class="file-progress-fill" id="progress-' + f.id + '"></div></div>' : ''}
           ${result}
         </div>

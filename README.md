@@ -366,9 +366,9 @@ to protect.
 | Who you are | Official builds (AUD, excluding GST) |
 | --- | --- |
 | Charities registered with the Australian Charities and Not-for-profits Commission | Free |
-| Business and government, 50 to 999 people | A$48 per person, per year |
-| Business and government, 1,000 to 4,999 people | A$36 per person, per year |
-| Business and government, 5,000 people or more | A$25 per person, per year |
+| Business and government, 50 to 999 people | A$40.80 per person, per year |
+| Business and government, 1,000 to 4,999 people | A$30.60 per person, per year |
+| Business and government, 5,000 people or more | A$21.25 per person, per year |
 | Schools, universities and other education providers | Education pricing, on request |
 
 These terms are a draft and are not yet in force. See

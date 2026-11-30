@@ -59,9 +59,9 @@ the official builds only under a paid licence.
 
 | People covered by the licence | Price per person, per year (AUD, excluding GST) |
 | --- | --- |
-| 50 to 999 | A$48 |
-| 1,000 to 4,999 | A$36 |
-| 5,000 or more | A$25 |
+| 50 to 999 | A$40.80 |
+| 1,000 to 4,999 | A$30.60 |
+| 5,000 or more | A$21.25 |
 
 - The minimum licence is 50 people.
 - A "person" is someone who has the official build installed in a browser

@@ -357,5 +357,23 @@ you may not do is resell the Software (or a substantially similar product or
 service) in competition with us. Each release automatically converts to the
 **MIT license two years** after it is published.
 
+### Free for charities, licensed for everyone else
+
+We support the not-for-profit and charity sector by making Loose Lips Sink
+Ships free to use, so that charities can protect the people they are entrusted
+to protect.
+
+| Who you are | Official builds (AUD, excluding GST) |
+| --- | --- |
+| Charities registered with the Australian Charities and Not-for-profits Commission | Free |
+| Business and government, 50 to 999 people | A$48 per person, per year |
+| Business and government, 1,000 to 4,999 people | A$36 per person, per year |
+| Business and government, 5,000 people or more | A$25 per person, per year |
+| Schools, universities and other education providers | Education pricing, on request |
+
+These terms are a draft and are not yet in force. See
+[COMMERCIAL-LICENCE.md](COMMERCIAL-LICENCE.md). The source code stays under the
+FSL as described above.
+
 Bundled third-party components (pdf.js, Tesseract.js) are Apache-2.0 licensed —
 see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

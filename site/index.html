@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Loose Lips Sink Ships | Redact personal information before you press send</title>
-<meta name="description" content="A Chrome and Edge extension that finds personal information in what you type, paste and upload, and replaces it before you submit. It runs in your browser by default.">
+<meta name="description" content="A Chrome and Edge extension that finds personal information in what you type, paste and upload, and replaces it before you submit. It runs in your browser by default. Free for registered Australian charities.">
 <meta name="theme-color" content="#14343b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,6 +157,17 @@ a{color:inherit}
 .card-body code,.prose code,.faq code{font-family:var(--font-mono);font-size:.9em;background:var(--white);border:1px solid var(--hairline);border-radius:var(--radius-sm);padding:0 4px}
 .links{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4)}
 
+/* Pricing */
+.pricing{padding-bottom:var(--space-16)}
+.pricing .mock{max-width:none;font-size:14px;line-height:20px}
+.pricing .mock th{padding:var(--space-3) var(--space-4)}
+.pricing .mock td{padding:var(--space-4);vertical-align:top}
+.pricing .mock td small{display:block;font-size:13px;line-height:19px;color:var(--ink-soft);margin-top:2px}
+.pricing .price{font-size:22px;line-height:26px;white-space:nowrap}
+.pricing .price small{display:inline;font-size:12px;color:var(--ink-muted)}
+.pricing .mock-foot{font-size:12px;line-height:17px;color:var(--ink-muted);padding:var(--space-3) var(--space-4)}
+.promise{font-size:18px;line-height:25px;border-top:1px solid var(--clay);border-bottom:1px solid var(--clay);padding:var(--space-4) 0;margin-bottom:var(--space-6)}
+
 /* Limits, FAQ, policy */
 .plain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--space-16);padding-top:var(--space-40);padding-bottom:var(--space-24)}
 .limits{list-style:none;padding:0;font-size:18px;line-height:25px}
@@ -233,8 +244,8 @@ footer{background:var(--ink);color:var(--white);padding:194px 0 var(--space-12)}
 <a class="skip" href="#main">Skip to main content</a>
 
 <div class="announce">
-  <span>Version 4.6 for Chrome and Edge &middot; source available on GitHub</span>
-  <a class="link link--onink" href="https://github.com/bmaidev/looselipssinkships.extension/blob/main/SECURITY_ASSURANCE.md"><span>Read the security assurance</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
+  <span>Free for registered Australian charities, so they can protect the people who rely on them</span>
+  <a class="link link--onink" href="#pricing"><span>See pricing</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
 </div>
 
 <nav class="nav" aria-label="Main">
@@ -243,6 +254,7 @@ footer{background:var(--ink);color:var(--white);padding:194px 0 var(--space-12)}
     <ul>
       <li><a href="#features">Product</a></li>
       <li><a href="#enterprise">Enterprise</a></li>
+      <li><a href="#pricing">Pricing</a></li>
       <li><a href="/wiki/">Docs</a></li>
     </ul>
     <a class="btn" href="https://chromewebstore.google.com/detail/loose-lips-sink-ships/bkjmleaamcpimcnlgfcejocbfgbhgldp" target="_blank" rel="noopener">Add to Chrome</a>
@@ -283,7 +295,7 @@ footer{background:var(--ink);color:var(--white);padding:194px 0 var(--space-12)}
   </figure>
 </section>
 
-<p class="wrap proof">Local by default. No product telemetry. Source you can read.</p>
+<p class="wrap proof">Local by default. No product telemetry. Free for registered charities.</p>
 <div class="band">
   <div class="wrap stats">
     <div class="stat"><b>17</b><span>Australian identifier patterns built in</span></div>
@@ -428,8 +440,32 @@ footer{background:var(--ink);color:var(--white);padding:194px 0 var(--space-12)}
   </section>
 </div>
 
+<!-- Pricing -->
+<section class="wrap plain pricing" id="pricing">
+  <div>
+    <p class="eyebrow">Pricing</p>
+    <h2 class="heading">Free for charities, so they can protect the people who rely on them</h2>
+    <p class="lead">Charities hold the names, health details and case notes of people who came to them for help. We support the not-for-profit and charity sector by making Loose Lips Sink Ships free to use, with every feature, so that protecting the people a charity is entrusted to protect never depends on a budget line.</p>
+    <p class="promise">Everyone else uses it under a paid licence. That is what keeps it free for charities.</p>
+    <a class="link" href="https://github.com/bmaidev/looselipssinkships.extension/blob/main/COMMERCIAL-LICENCE.md"><span>Read the licence terms</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
+  </div>
+  <div>
+    <div class="mock">
+      <table>
+        <tr><th>Who you are</th><th>Price (AUD)</th></tr>
+        <tr class="lit"><td>Registered charities<small>Registered with the Australian Charities and Not-for-profits Commission and shown on the ACNC Charity Register. Every feature, any number of people.</small></td><td><span class="price">Free</span></td></tr>
+        <tr><td>Business and government, 50 to 999 people<small>Minimum of 50 people.</small></td><td><span class="price">A$48 <small>per person, per year</small></span></td></tr>
+        <tr><td>Business and government, 1,000 to 4,999 people</td><td><span class="price">A$36 <small>per person, per year</small></span></td></tr>
+        <tr><td>Business and government, 5,000 people or more</td><td><span class="price">A$25 <small>per person, per year</small></span></td></tr>
+        <tr><td>Schools, universities and other education providers<small>Education has its own pricing, including for providers that are registered charities.</small></td><td><a class="link" style="font-size:14px" href="https://blackmountainai.com.au"><span>Talk to us</span></a></td></tr>
+      </table>
+      <div class="mock-foot">Prices are in Australian dollars and exclude GST. The source code stays available under the Functional Source License.</div>
+    </div>
+  </div>
+</section>
+
 <!-- Limits -->
-<section class="wrap plain">
+<section class="wrap plain" style="padding-top:var(--space-24)">
   <div>
     <p class="eyebrow">Limits</p>
     <h2 class="heading">Know what it will not do for you</h2>
@@ -452,6 +488,7 @@ footer{background:var(--ink);color:var(--white);padding:194px 0 var(--space-12)}
     <a class="link" href="https://github.com/bmaidev/looselipssinkships.extension/issues"><span>Report a bug or ask for a feature</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
   </div>
   <div class="faq">
+    <details><summary>What does it cost?</summary><p>It is free for charities registered with the Australian Charities and Not-for-profits Commission. Businesses and government agencies pay per person, per year, in Australian dollars. Schools, universities and other education providers have their own pricing. See <a href="#pricing">pricing</a>.</p></details>
     <details><summary>Does the extension send my data to the cloud?</summary><p>No, not by default. Regex, vector detection, OCR, and any available browser on-device model run locally. Cloud or organisation-hosted providers are activated only when a user or administrator explicitly configures them.</p></details>
     <details><summary>Which browsers are supported?</summary><p>Current desktop releases of Google Chrome and Microsoft Edge are supported. Browser on-device AI and dictation are optional, capability-detected features; local regex and document protection work when those preview APIs are unavailable.</p></details>
     <details><summary>How do I check on-device AI?</summary><p>Open the extension popup. It reports the browser model as ready, downloading, or unavailable. Chrome and Edge provide different local models and release-channel requirements; the extension uses the common Prompt API and falls back safely when it is absent.</p></details>
@@ -544,7 +581,7 @@ footer{background:var(--ink);color:var(--white);padding:194px 0 var(--space-12)}
     </svg>
     <div>
       <h2 class="title">Let's get it onto your team's browsers.</h2>
-      <p>Install it from the Chrome Web Store and the local engines work straight away. If you manage a fleet, the deployment guide covers GPO, Intune and Google Workspace.</p>
+      <p>Install it from the Chrome Web Store and the local engines work straight away. It is free for registered charities. If you manage a fleet, the deployment guide covers GPO, Intune and Google Workspace.</p>
       <a class="btn" href="https://chromewebstore.google.com/detail/loose-lips-sink-ships/bkjmleaamcpimcnlgfcejocbfgbhgldp" target="_blank" rel="noopener">Add to Chrome</a>
     </div>
   </div>
@@ -559,12 +596,13 @@ footer{background:var(--ink);color:var(--white);padding:194px 0 var(--space-12)}
       <div><h3>Product</h3><ul>
         <li><a href="#features">Text protection</a></li>
         <li><a href="#enterprise">Enterprise</a></li>
+        <li><a href="#pricing">Pricing</a></li>
         <li><a href="/wiki/">Documentation</a></li>
       </ul></div>
       <div><h3>Trust</h3><ul>
         <li><a href="#privacy">Privacy Policy</a></li>
         <li><a href="https://github.com/bmaidev/looselipssinkships.extension/blob/main/SECURITY_ASSURANCE.md">Security assurance</a></li>
-        <li><a href="https://github.com/bmaidev/looselipssinkships.extension/blob/main/LICENSE.md">Licence</a></li>
+        <li><a href="https://github.com/bmaidev/looselipssinkships.extension/blob/main/COMMERCIAL-LICENCE.md">Licence terms</a></li>
       </ul></div>
       <div><h3>Help</h3><ul>
         <li><a href="#support">Support</a></li>

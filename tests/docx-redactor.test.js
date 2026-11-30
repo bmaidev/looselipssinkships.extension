@@ -67,6 +67,12 @@ describe("buildRunMap", () => {
     expect(virtualText).toContain('Smith & Jones john@example.com');
     expect(runs[0].text).toContain('Smith & Jones');
   });
+
+  test("decodes each XML entity once", () => {
+    const xml = '<w:p><w:r><w:t>a &amp;lt; b &lt; c &#x41;&#66; &amp;#67;</w:t></w:r></w:p>';
+    const { virtualText } = buildRunMap(xml);
+    expect(virtualText).toContain('a &lt; b < c AB &#67;');
+  });
 });
 
 // ── applyRedactionsToXml ───────────────────────────────────────────────────

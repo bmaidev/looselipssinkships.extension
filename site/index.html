@@ -1,489 +1,510 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loose Lips Sink Ships — Enterprise PII Redaction for Chrome and Edge</title>
-<meta name="description" content="Local-first PII redaction for Google Chrome and Microsoft Edge. Protect sensitive information before it leaves the browser.">
+<title>Loose Lips Sink Ships | Redact personal information before you press send</title>
+<meta name="description" content="A Chrome and Edge extension that finds personal information in what you type, paste and upload, and replaces it before you submit. It runs in your browser by default. Free for registered Australian charities.">
+<meta name="theme-color" content="#14343b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+/* Paper & Ink. Tokens first; every colour, radius and space below refers to one. */
 :root{
-  --navy:#1a3a5c;--navy-deep:#0f2a44;--navy-light:#244e78;
-  --green:#22c55e;--green-dark:#16a34a;--green-glow:rgba(34,197,94,.12);
-  --bg:#f0f2f5;--bg-warm:#f7f8fa;--white:#ffffff;
-  --text:#1a1a2e;--text-mid:#4b5563;--text-light:#6b7280;--text-faint:#9ca3af;
-  --border:#e5e7eb;--border-light:#f3f4f6;
-  --red:#dc2626;--amber:#f59e0b;
-  --radius:10px;
+  --paper:#fff9ee;--white:#ffffff;--ink:#14343b;--ink-panel:#203e45;--ink-soft:#2b484f;--ink-muted:#60767b;
+  --ink-quiet:#7a8d90;--ink-faint:#a1aeb1;--hairline:#e6ecea;--mist:#c6d5d1;--mist-200:#e8eeed;--mist-100:#f4f7f6;
+  --clay:#b09670;--clay-text:#7d6441;--clay-400:#c0ab8d;--clay-100:#efeae2;--ice:#a6fff8;--azure:#7fe2d4;
+  --teal:#1f9c8f;--teal-text:#0b6b63;--teal-wash:#ddf7f3;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;
+  --space-16:64px;--space-24:96px;--space-40:160px;
+  --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-xl:24px;--radius-pill:999px;
+  --shadow-card:0 12px 32px rgba(20,52,59,.08);--shadow-tip:0 8px 20px rgba(20,52,59,.22);
+  --font-sans:"Hanken Grotesk",system-ui,Arial,sans-serif;--font-document:Georgia,"Times New Roman",serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --inset:clamp(20px,6.4vw,96px);
 }
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{
-  font-family:'DM Sans',system-ui,sans-serif;
-  background:var(--bg);color:var(--text);
-  line-height:1.6;-webkit-font-smoothing:antialiased;
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;font-family:var(--font-sans);font-size:14px;line-height:20px;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--inset)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--white);padding:var(--space-3) var(--space-4);z-index:300}
+.skip:focus{left:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Actions */
+.btn{display:inline-flex;align-items:center;font:400 15px/15px var(--font-sans);letter-spacing:-.15px;color:var(--ink);background:var(--ice);border:1px solid var(--ink);border-radius:var(--radius-pill);padding:13px var(--space-6);text-decoration:none;white-space:nowrap;transition:background .18s ease}
+.btn:hover{background:var(--azure)}
+.link{display:inline-flex;align-items:center;gap:14px;font-size:16px;line-height:20px;text-decoration:none}
+.link>span{border-bottom:1.5px solid var(--clay);padding-bottom:3px}
+.link svg{flex:none;transition:transform .2s ease}
+.link:hover svg{transform:translateX(4px)}
+.link--onink>span{border-color:var(--white)}
+
+/* Header */
+.announce{background:var(--ink);color:var(--white);padding:var(--space-3) var(--space-6);display:flex;justify-content:center;align-items:center;gap:var(--space-6);flex-wrap:wrap;text-align:center}
+.announce .link{font-size:14px}
+.nav{position:sticky;top:0;z-index:200;background:var(--white);border-bottom:1px solid var(--hairline)}
+.nav .wrap{display:flex;align-items:center;gap:var(--space-8);min-height:68px}
+.mark{display:inline-flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.4px;text-decoration:none;white-space:nowrap}
+.mark::before{content:"";width:22px;height:9px;border-radius:var(--radius-sm);background:var(--ink)}
+.nav ul{display:flex;gap:var(--space-8);list-style:none;padding:0;margin:0 0 0 var(--space-4);font-size:16px}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:6px}
+.nav .btn{margin-left:auto}
+
+/* Type */
+.eyebrow{font-size:13px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--clay-text);margin-bottom:var(--space-4)}
+.display{font-size:clamp(38px,4.3vw,56px);line-height:1;letter-spacing:-.02em;font-weight:400}
+.display .swap{color:var(--clay);white-space:nowrap;display:inline-block;transition:opacity .35s ease}
+.display .swap.out{opacity:0}
+.display .second{display:block;color:var(--ink-quiet)}
+.heading{font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:-.02em;font-weight:400;margin-bottom:var(--space-4)}
+.title{font-size:clamp(26px,2.5vw,32px);line-height:1.125;letter-spacing:-.5px;font-weight:400;margin-bottom:var(--space-3)}
+.lead{font-size:18px;line-height:25px;max-width:520px;margin-bottom:var(--space-6)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-12);align-items:center;padding-top:var(--space-24);padding-bottom:var(--space-16)}
+.dashes{display:flex;align-items:center;gap:6px;margin:var(--space-6) 0}
+.dashes i{width:20px;height:2px;background:var(--ink-faint);opacity:.5}
+.dashes i.on{background:var(--clay);opacity:1}
+.dashes button{margin-left:var(--space-3);background:none;border:0;padding:6px;color:var(--ink-muted);cursor:pointer;font:400 10px/1 var(--font-sans);letter-spacing:.06em;text-transform:uppercase}
+.hero-actions{display:flex;align-items:center;gap:var(--space-8);flex-wrap:wrap;margin-top:var(--space-8)}
+.hero figure svg{display:block;width:100%;max-width:540px;height:auto;margin-left:auto}
+.ill .line{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ill .w{fill:var(--white)}.ill .m{fill:var(--mist)}.ill .c{fill:var(--clay)}.ill .k{fill:var(--ink)}
+
+/* Proof band */
+.proof{text-align:center;padding-bottom:var(--space-6);font-size:16px}
+.band{background:var(--white)}
+.stats{display:flex;gap:var(--space-12);flex-wrap:wrap;padding-top:var(--space-8);padding-bottom:var(--space-8)}
+.stat{border-left:1px solid var(--clay);padding:2px 0 2px var(--space-3);min-width:170px;flex:1}
+.stat b{display:block;font-weight:400;font-size:22px;line-height:26px;color:var(--clay-text)}
+.stat span{font-size:13px;line-height:18px}
+
+/* Feature sections */
+.feature{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--space-16);align-items:center;padding-top:var(--space-40);padding-bottom:var(--space-40)}
+.feature--flip .feature-text{order:2}
+.feature-visual{position:relative;display:flex;flex-direction:column;align-items:center}
+.feature--flip .feature-visual{align-items:flex-start}
+/* The thread: one clay line in the margin that starts as a redaction bar, turns under the text and stops. */
+.thread{position:absolute;top:var(--space-12);bottom:var(--space-16);left:calc(var(--inset) * .45);width:38%;border-left:2px solid var(--clay);border-bottom:2px solid var(--clay);border-bottom-left-radius:36px;pointer-events:none}
+.thread::before{content:"";position:absolute;top:-9px;left:-12px;width:22px;height:9px;border-radius:var(--radius-sm);background:var(--clay)}
+.thread::after{content:"";position:absolute;right:-4px;bottom:-5px;width:8px;height:8px;border-radius:50%;background:var(--clay);box-shadow:0 0 0 4px rgba(176,150,112,.25)}
+.feature--flip .thread{left:auto;right:calc(var(--inset) * .45);border-left:0;border-right:2px solid var(--clay);border-bottom-left-radius:0;border-bottom-right-radius:36px}
+.feature--flip .thread::before{left:auto;right:-12px}
+.feature--flip .thread::after{right:auto;left:-4px}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .thread{animation:draw linear both;animation-timeline:view();animation-range:entry 20% cover 55%}
+    @keyframes draw{from{clip-path:inset(-12px -12px 100% -12px)}to{clip-path:inset(-12px -12px -12px -12px)}}
+  }
 }
 
-/* ── NAV ─────────────────────────────────────────────────── */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  background:rgba(15,42,68,.97);backdrop-filter:blur(12px);
-  border-bottom:1px solid rgba(255,255,255,.06);
-}
-.nav-inner{
-  max-width:1200px;margin:0 auto;padding:0 24px;
-  display:flex;align-items:center;justify-content:space-between;height:64px;
-}
-.nav-brand{
-  font-family:'Instrument Serif',serif;font-size:18px;color:var(--white);
-  letter-spacing:-.02em;text-decoration:none;
-}
-.nav-brand span{color:var(--green);font-style:italic}
-.nav-links{display:flex;gap:32px;list-style:none}
-.nav-links a{
-  color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;
-  font-weight:500;letter-spacing:.4px;text-transform:uppercase;
-  transition:color .2s;
-}
-.nav-links a:hover{color:var(--white)}
-.nav-cta{
-  background:var(--green);color:var(--navy-deep);
-  padding:8px 20px;border-radius:6px;font-size:13px;font-weight:600;
-  text-decoration:none;transition:background .2s;letter-spacing:.3px;
-}
-.nav-cta:hover{background:#2dd66a}
-@media(max-width:768px){
-  .nav-links{display:none}
-  .nav-cta{font-size:12px;padding:6px 14px}
-}
+/* Product mocks */
+.mock{width:100%;max-width:520px;background:var(--white);border:1px solid var(--hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);font-size:11px;line-height:14px}
+.mock-head{display:flex;align-items:center;justify-content:space-between;padding:10px var(--space-3);border-bottom:1px solid var(--hairline);font-size:12px}
+.mock-head em{font-style:normal;color:var(--ink-muted)}
+.mock table{width:100%;border-collapse:collapse}
+.mock th{font-size:10px;line-height:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:400;color:var(--ink-muted);text-align:left;padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--hairline)}
+.mock td{padding:7px var(--space-3);border-bottom:1px solid var(--hairline);vertical-align:middle}
+.mock .num{text-align:right;font-variant-numeric:tabular-nums}
+.mock tr.lit td{background:var(--teal-wash)}
+.mock tr.fade td{opacity:.45}
+.mock-foot{display:flex;justify-content:space-between;align-items:center;padding:var(--space-2) var(--space-3)}
+.composer{margin:var(--space-3);padding:var(--space-3);border:1px solid var(--hairline);border-radius:var(--radius-md);background:var(--mist-100);font-size:12px;line-height:20px}
+.tok{font-family:var(--font-mono);font-size:10px;background:var(--teal-wash);color:var(--teal-text);border:1px dashed var(--teal);border-radius:var(--radius-sm);padding:1px 4px;white-space:nowrap}
+.tag{display:inline-block;font-size:10px;line-height:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:var(--radius-sm);border:1px solid var(--hairline);background:var(--mist-100);color:var(--ink-muted);white-space:nowrap}
+.tag--good{background:var(--teal-wash);color:var(--teal-text);border-color:var(--teal)}
+.tag--warm{background:var(--clay-100);color:var(--clay-text);border-color:var(--clay)}
+.tag--solid{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;line-height:14px;padding:3px 10px;border-radius:var(--radius-pill);border:1px solid var(--hairline);background:var(--white)}
+.pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.quiet{font:400 12px/12px var(--font-sans);background:var(--white);border:1px solid var(--ink-faint);border-radius:var(--radius-pill);padding:var(--space-2) 14px}
+.tip{position:absolute;background:var(--ink);color:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-tip);padding:var(--space-3) 14px;font-size:12px;line-height:16px;min-width:190px}
+.tip strong{display:block;font-weight:400;font-size:18px;line-height:22px;padding-bottom:var(--space-2);margin-bottom:var(--space-2);border-bottom:1px solid var(--ink-soft)}
+.note{display:flex;flex-direction:column;align-items:center;margin-top:var(--space-6);font-size:16px;line-height:20px;color:var(--ink-soft);text-align:center}
+.note svg{margin-bottom:var(--space-2)}
+.pointer{fill:none;stroke:var(--clay);stroke-width:1.5;stroke-linecap:round}
+.sheet{width:74%;background:var(--white);border:1px solid var(--hairline);box-shadow:var(--shadow-card);padding:var(--space-6) var(--space-6) var(--space-16);font-family:var(--font-document);font-size:11px;line-height:17px}
+.sheet h3{font:700 13px/18px var(--font-document);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--hairline);padding-bottom:var(--space-2);margin-bottom:var(--space-2)}
+.sheet p{margin-bottom:var(--space-2)}
+.bar{display:inline-block;height:11px;border-radius:2px;background:var(--ink);vertical-align:-1px}
+.doc{position:relative;width:100%;max-width:520px;padding-bottom:var(--space-16)}
+.doc .mock{position:absolute;right:0;top:var(--space-12);width:52%}
+.filetypes{display:flex;flex-wrap:wrap;gap:6px;max-width:520px;margin-bottom:var(--space-6)}
+.filetypes .tag{font-family:var(--font-mono);text-transform:none;letter-spacing:0;background:var(--white)}
 
-/* ── SHARED ──────────────────────────────────────────────── */
-.section{padding:120px 24px}
-.section-inner{max-width:1000px;margin:0 auto}
-.section-label{
-  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;
-  color:var(--green);letter-spacing:2px;text-transform:uppercase;
-  margin-bottom:16px;display:flex;align-items:center;gap:8px;
-}
-.section-label::before{
-  content:'';width:24px;height:1px;background:var(--green);
-}
-.section-title{
-  font-family:'Instrument Serif',serif;font-size:clamp(32px,5vw,48px);
-  color:var(--navy);line-height:1.15;margin-bottom:20px;letter-spacing:-.02em;
-}
-.section-subtitle{
-  font-size:17px;color:var(--text-mid);max-width:640px;line-height:1.7;
-  margin-bottom:48px;
-}
+/* Three more */
+.also{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-12);padding-bottom:var(--space-40)}
+.also div{border-left:1px solid var(--clay);padding-left:var(--space-4)}
+.also h3{font-size:18px;line-height:24px;font-weight:400;margin-bottom:var(--space-2)}
+.also p{font-size:14px;line-height:21px;color:var(--ink-soft)}
 
-/* ── HERO ────────────────────────────────────────────────── */
-.hero{
-  padding:160px 24px 120px;
-  background:linear-gradient(175deg,var(--navy-deep) 0%,var(--navy) 40%,var(--navy-light) 100%);
-  position:relative;overflow:hidden;
-}
-.hero::before{
-  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
-  background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0,rgba(255,255,255,.015) 1px,transparent 1px,transparent 80px),
-    repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0,rgba(255,255,255,.015) 1px,transparent 1px,transparent 80px);
-}
-.hero-inner{max-width:1000px;margin:0 auto;position:relative;z-index:1}
-.hero-eyebrow{
-  font-family:'JetBrains Mono',monospace;font-size:12px;
-  color:var(--green);letter-spacing:2.5px;text-transform:uppercase;
-  margin-bottom:24px;display:flex;align-items:center;gap:10px;
-}
-.hero-eyebrow::before{
-  content:'';width:8px;height:8px;border-radius:50%;background:var(--green);
-  box-shadow:0 0 12px var(--green);animation:pulse-dot 2s ease infinite;
-}
-@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
-.hero h1{
-  font-family:'Instrument Serif',serif;
-  font-size:clamp(40px,7vw,72px);color:var(--white);
-  line-height:1.05;letter-spacing:-.03em;margin-bottom:28px;
-  max-width:800px;
-}
-.hero h1 em{font-style:italic;color:var(--green)}
-.hero-sub{
-  font-size:19px;color:rgba(255,255,255,.55);
-  max-width:560px;line-height:1.7;margin-bottom:40px;
-}
-.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:64px}
-.btn-primary{
-  background:var(--green);color:var(--navy-deep);
-  padding:14px 32px;border-radius:8px;font-size:15px;font-weight:600;
-  text-decoration:none;transition:all .2s;letter-spacing:.2px;
-  display:inline-flex;align-items:center;gap:8px;
-}
-.btn-primary:hover{background:#2dd66a;transform:translateY(-1px)}
-.btn-secondary{
-  background:transparent;color:rgba(255,255,255,.7);
-  padding:14px 32px;border-radius:8px;font-size:15px;font-weight:500;
-  text-decoration:none;transition:all .2s;
-  border:1px solid rgba(255,255,255,.15);
-}
-.btn-secondary:hover{color:var(--white);border-color:rgba(255,255,255,.3)}
+/* Enterprise band */
+.services{padding-top:var(--space-24);padding-bottom:var(--space-24)}
+.services .lead{max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6);margin:var(--space-8) 0}
+.card{border-radius:var(--radius-xl);overflow:hidden;background:var(--mist-200);display:flex;flex-direction:column}
+.card-top{background:var(--ink);color:var(--white);padding:var(--space-8);font-family:var(--font-mono);font-size:12px;line-height:20px;min-height:148px;white-space:pre-wrap}
+.card-top b{font-weight:400;color:var(--ice)}
+.card-body{padding:var(--space-6) var(--space-8) var(--space-8)}
+.card-body h3{font-size:16px;line-height:22px;font-weight:400;margin-bottom:var(--space-1)}
+.card-body p{font-size:13px;line-height:19px;color:var(--ink-soft)}
+.card-body code,.prose code,.faq code{font-family:var(--font-mono);font-size:.9em;background:var(--white);border:1px solid var(--hairline);border-radius:var(--radius-sm);padding:0 4px}
+.links{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4)}
 
-/* ── STATS BAR ───────────────────────────────────────────── */
-.stats-bar{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
-  background:rgba(255,255,255,.06);border-radius:12px;overflow:hidden;
-  border:1px solid rgba(255,255,255,.06);
-}
-.stat{
-  padding:28px 24px;text-align:center;
-  background:rgba(255,255,255,.03);
-}
-.stat-value{
-  font-family:'Instrument Serif',serif;font-size:36px;
-  color:var(--white);letter-spacing:-.02em;
-}
-.stat-label{
-  font-size:12px;color:rgba(255,255,255,.4);margin-top:4px;
-  letter-spacing:.5px;text-transform:uppercase;
-}
-@media(max-width:640px){
-  .stats-bar{grid-template-columns:repeat(2,1fr)}
-}
+/* Pricing */
+.pricing{padding-bottom:var(--space-16)}
+.pricing .mock{max-width:none;font-size:14px;line-height:20px}
+.pricing .mock th{padding:var(--space-3) var(--space-4)}
+.pricing .mock td{padding:var(--space-4);vertical-align:top}
+.pricing .mock td small{display:block;font-size:13px;line-height:19px;color:var(--ink-soft);margin-top:2px}
+.pricing .price{font-size:22px;line-height:26px;white-space:nowrap}
+.pricing .price small{display:inline;font-size:12px;color:var(--ink-muted)}
+.pricing .mock-foot{font-size:12px;line-height:17px;color:var(--ink-muted);padding:var(--space-3) var(--space-4)}
+.promise{font-size:18px;line-height:25px;border-top:1px solid var(--clay);border-bottom:1px solid var(--clay);padding:var(--space-4) 0;margin-bottom:var(--space-6)}
 
-/* ── FEATURES ────────────────────────────────────────────── */
-.features-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
-}
-.feature-card{
-  background:var(--white);border:1px solid var(--border);
-  border-radius:var(--radius);padding:32px 28px;
-  transition:border-color .2s,box-shadow .2s;
-}
-.feature-card:hover{
-  border-color:var(--green);
-  box-shadow:0 0 0 3px var(--green-glow);
-}
-.feature-icon{
-  width:40px;height:40px;border-radius:8px;
-  background:linear-gradient(135deg,var(--navy),var(--navy-light));
-  display:flex;align-items:center;justify-content:center;
-  color:var(--green);font-size:18px;margin-bottom:16px;
-}
-.feature-card h3{
-  font-size:16px;font-weight:600;color:var(--navy);margin-bottom:8px;
-}
-.feature-card p{font-size:14px;color:var(--text-mid);line-height:1.6}
-@media(max-width:900px){.features-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.features-grid{grid-template-columns:1fr}}
-
-/* ── FILE TYPES ──────────────────────────────────────────── */
-.file-types{
-  display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;
-}
-.file-tag{
-  padding:4px 12px;border-radius:4px;font-size:12px;font-weight:500;
-  font-family:'JetBrains Mono',monospace;
-  background:var(--bg);color:var(--text-mid);border:1px solid var(--border);
-}
-.file-tag.highlight{background:var(--green-glow);color:var(--green-dark);border-color:var(--green)}
-
-/* ── CLASSIFICATION TABLE ────────────────────────────────── */
-.class-table{
-  width:100%;border-collapse:collapse;margin-top:24px;
-  font-size:14px;
-}
-.class-table th{
-  text-align:left;padding:12px 16px;font-size:11px;
-  letter-spacing:.5px;text-transform:uppercase;color:var(--text-faint);
-  border-bottom:2px solid var(--border);font-weight:600;
-}
-.class-table td{
-  padding:12px 16px;border-bottom:1px solid var(--border-light);
-  color:var(--text-mid);
-}
-.class-table tr:last-child td{border-bottom:none}
-.badge{
-  display:inline-block;padding:2px 10px;border-radius:4px;
-  font-size:11px;font-weight:700;letter-spacing:.3px;
-}
-.badge-green{background:#d1fae5;color:#065f46}
-.badge-amber{background:#fef3c7;color:#92400e}
-.badge-red{background:#fee2e2;color:#991b1b}
-
-/* ── PRIVACY / SUPPORT ───────────────────────────────────── */
+/* Limits, FAQ, policy */
+.plain{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--space-16);padding-top:var(--space-40);padding-bottom:var(--space-24)}
+.limits{list-style:none;padding:0;font-size:18px;line-height:25px}
+.limits li{padding:var(--space-4) 0;border-top:1px solid var(--clay)}
+.limits li:last-child{border-bottom:1px solid var(--clay)}
+.faq details{border-top:1px solid var(--clay)}
+.faq details:last-child{border-bottom:1px solid var(--clay)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:var(--space-6);padding:var(--space-4) 0;font-size:18px;line-height:25px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:9px;height:9px;margin:6px 4px 0 0;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:11px}
+.faq p{font-size:15px;line-height:23px;color:var(--ink-soft);max-width:640px;padding-bottom:var(--space-6)}
+.policy{padding-top:var(--space-24);padding-bottom:var(--space-24)}
 .prose{max-width:720px}
-.prose h3{
-  font-size:18px;font-weight:600;color:var(--navy);
-  margin:32px 0 12px;
-}
-.prose h3:first-child{margin-top:0}
-.prose p,.prose li{
-  font-size:15px;color:var(--text-mid);line-height:1.8;
-  margin-bottom:12px;
-}
+.prose h3{font-size:18px;line-height:25px;font-weight:600;margin:var(--space-8) 0 var(--space-2)}
+.prose p,.prose li{font-size:15px;line-height:24px;color:var(--ink-soft);margin-bottom:var(--space-3)}
 .prose ul{padding-left:20px}
-.prose li{margin-bottom:6px}
-.prose strong{color:var(--text);font-weight:600}
-.prose code{
-  font-family:'JetBrains Mono',monospace;font-size:13px;
-  background:var(--bg);padding:2px 6px;border-radius:3px;
-  color:var(--navy);
-}
+.prose strong{color:var(--ink);font-weight:600}
+.prose a,.faq a{text-decoration-color:var(--clay);text-underline-offset:3px}
 
-/* ── FAQ ─────────────────────────────────────────────────── */
-.faq-list{display:grid;gap:16px;max-width:720px}
-.faq-item{
-  background:var(--white);border:1px solid var(--border);
-  border-radius:var(--radius);overflow:hidden;
-}
-.faq-q{
-  padding:20px 24px;font-size:15px;font-weight:600;color:var(--navy);
-  cursor:pointer;display:flex;justify-content:space-between;align-items:center;
-}
-.faq-q::after{content:'+';font-size:20px;color:var(--text-faint);transition:transform .2s}
-.faq-item.open .faq-q::after{transform:rotate(45deg)}
-.faq-a{
-  padding:0 24px 20px;font-size:14px;color:var(--text-mid);
-  line-height:1.7;display:none;
-}
-.faq-item.open .faq-a{display:block}
+/* Closing panel and footer */
+.closing-wrap{padding-top:var(--space-24)}
+.closing{position:relative;z-index:1;overflow:hidden;display:flex;gap:var(--space-12);align-items:center;max-width:1070px;margin:0 auto -130px;background:var(--clay-400);border-radius:var(--radius-xl);padding:var(--space-12) var(--space-16)}
+.closing>*{position:relative}
+.closing .ghost{position:absolute;right:-110px;bottom:-56px;width:360px;display:grid;gap:22px;opacity:.5}
+.closing .ghost i{height:44px;border-radius:var(--radius-md);background:var(--clay)}
+.closing .ghost i:nth-child(2){width:70%;margin-left:30%}
+.closing p{font-size:16px;line-height:23px;max-width:540px;margin-bottom:var(--space-6)}
+.closing svg{flex:none}
+footer{background:var(--ink);color:var(--white);padding:194px 0 var(--space-12)}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:var(--space-6)}
+.panel{background:var(--ink-panel);border-radius:var(--radius-xl);padding:var(--space-8)}
+.panel--mark{display:flex;align-items:center;justify-content:center;min-height:220px}
+.panel--mark .mark{color:var(--white);font-size:26px}
+.panel--mark .mark::before{background:var(--white);width:28px;height:11px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8)}
+.cols h3{font-size:14px;line-height:20px;font-weight:600;color:var(--clay);margin-bottom:var(--space-3)}
+.cols ul{list-style:none;padding:0}
+.cols li{margin-bottom:10px}
+.cols a{text-decoration:none}
+.cols a:hover{text-decoration:underline;text-underline-offset:4px}
+.legal{grid-column:1/-1;font-size:13px;line-height:20px;color:var(--mist)}
 
-/* ── ENTERPRISE CARDS ────────────────────────────────────── */
-.ent-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
-.ent-card{
-  background:var(--white);border:1px solid var(--border);
-  border-radius:var(--radius);padding:28px;
+@media (max-width:900px){
+  .nav ul{display:none}
+  .nav .wrap{gap:var(--space-3)}
+  .mark{font-size:16px}
+  .nav .btn{padding:11px var(--space-4)}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6)}
+  .stat{min-width:0}
+  .note{margin-left:0 !important;margin-right:0 !important}
+  .hero,.feature,.plain,.cards,.also,.foot,.cols{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:var(--space-12)}
+  .hero figure svg{margin:0 auto}
+  .feature{padding-top:var(--space-24);padding-bottom:var(--space-24);gap:var(--space-12)}
+  .feature--flip .feature-text{order:0}
+  .feature-visual,.feature--flip .feature-visual{align-items:center}
+  .thread{display:none}
+  .also{gap:var(--space-8);padding-bottom:var(--space-24)}
+  .plain{padding-top:var(--space-24);gap:var(--space-8)}
+  .closing{flex-direction:column;align-items:flex-start;padding:var(--space-8)}
+  .tip{position:static;margin-top:var(--space-3)}
+  .doc .mock{position:static;width:100%;margin-top:var(--space-3)}
+  .sheet{width:100%}
 }
-.ent-card h3{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:8px}
-.ent-card p{font-size:14px;color:var(--text-mid);line-height:1.6}
-.ent-card .tag{
-  display:inline-block;margin-top:12px;padding:3px 10px;
-  font-size:11px;font-weight:600;border-radius:4px;
-  background:var(--bg);color:var(--text-light);letter-spacing:.3px;
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important;animation:none !important}
+  .dashes{display:none}
 }
-@media(max-width:640px){.ent-grid{grid-template-columns:1fr}}
-
-/* ── FOOTER ──────────────────────────────────────────────── */
-footer{
-  background:var(--navy-deep);padding:48px 24px;
-  border-top:1px solid rgba(255,255,255,.06);
-}
-.footer-inner{
-  max-width:1000px;margin:0 auto;
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:16px;
-}
-.footer-brand{
-  font-family:'Instrument Serif',serif;font-size:16px;color:rgba(255,255,255,.4);
-}
-.footer-links{display:flex;gap:24px;list-style:none}
-.footer-links a{
-  color:rgba(255,255,255,.35);text-decoration:none;font-size:13px;
-  transition:color .2s;
-}
-.footer-links a:hover{color:rgba(255,255,255,.7)}
-.footer-copy{
-  width:100%;text-align:center;margin-top:24px;padding-top:24px;
-  border-top:1px solid rgba(255,255,255,.06);
-  font-size:12px;color:rgba(255,255,255,.2);
-}
-
-/* ── DIVIDER ─────────────────────────────────────────────── */
-.divider{
-  height:1px;background:var(--border);max-width:1000px;
-  margin:0 auto;
-}
-
-/* ── SECTION ALTERNATING BG ──────────────────────────────── */
-.section-alt{background:var(--white)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
-<!-- ═══════════════════════════════════════════════════════════
-     NAV
-     ═══════════════════════════════════════════════════════════ -->
-<nav>
-  <div class="nav-inner">
-    <a href="#" class="nav-brand">Loose Lips <span>Sink Ships</span></a>
-    <ul class="nav-links">
-      <li><a href="#features">Features</a></li>
+<div class="announce">
+  <span>Free for registered Australian charities, so they can protect the people who rely on them</span>
+  <a class="link link--onink" href="#pricing"><span>See pricing</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
+</div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#home">Loose Lips Sink Ships</a>
+    <ul>
+      <li><a href="#features">Product</a></li>
       <li><a href="#enterprise">Enterprise</a></li>
-      <li><a href="#privacy">Privacy</a></li>
-      <li><a href="#support">Support</a></li>
-      <li><a href="/wiki/">Wiki</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="/wiki/">Docs</a></li>
     </ul>
-    <a href="https://chromewebstore.google.com/detail/loose-lips-sink-ships/bkjmleaamcpimcnlgfcejocbfgbhgldp" class="nav-cta" target="_blank" rel="noopener">Install for Chrome</a>
+    <a class="btn" href="https://chromewebstore.google.com/detail/loose-lips-sink-ships/bkjmleaamcpimcnlgfcejocbfgbhgldp" target="_blank" rel="noopener">Add to Chrome</a>
   </div>
 </nav>
 
-<!-- ═══════════════════════════════════════════════════════════
-     HERO
-     ═══════════════════════════════════════════════════════════ -->
-<section class="hero" id="home">
-  <div class="hero-inner">
-    <div class="hero-eyebrow">Local-First PII Protection</div>
-    <h1>Reduce PII exposure<br>at the point of use.</h1>
-    <p class="hero-sub">Local-first redaction controls for supported Chrome and Edge text submissions and file uploads, with fail-closed document handling.</p>
+<main id="main">
+
+<!-- Hero -->
+<section class="wrap hero" id="home">
+  <div>
+    <h1 class="display" aria-label="Redact personal information before you press send">
+      <span aria-hidden="true">Redact <span class="swap" id="swap">names</span><span class="second">before you press send</span></span>
+    </h1>
+    <div class="dashes" id="dashes" aria-hidden="true"></div>
+    <p class="lead">Loose Lips Sink Ships is a Chrome and Edge extension. It finds personal information in what you type, paste and upload, and replaces it before you submit. It runs in your browser by default, and it blocks files it cannot fully inspect.</p>
     <div class="hero-actions">
-      <a href="https://chromewebstore.google.com/detail/loose-lips-sink-ships/bkjmleaamcpimcnlgfcejocbfgbhgldp" class="btn-primary" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm3.5 8.5h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3a.5.5 0 0 1 1 0v3h3a.5.5 0 0 1 0 1Z"/></svg>
-        Add to Chrome &mdash; Free
-      </a>
-      <a href="https://github.com/bmaidev/looselipssinkships.extension" class="btn-secondary">View on GitHub</a>
-    </div>
-    <div class="stats-bar">
-      <div class="stat"><div class="stat-value">Local</div><div class="stat-label">Default Processing</div></div>
-      <div class="stat"><div class="stat-value">17</div><div class="stat-label">AU PII Patterns</div></div>
-      <div class="stat"><div class="stat-value">6</div><div class="stat-label">Detection Engines</div></div>
-      <div class="stat"><div class="stat-value">Chrome + Edge</div><div class="stat-label">Browser Targets</div></div>
+      <a class="btn" href="https://chromewebstore.google.com/detail/loose-lips-sink-ships/bkjmleaamcpimcnlgfcejocbfgbhgldp" target="_blank" rel="noopener">Add to Chrome</a>
     </div>
   </div>
+  <figure>
+    <svg class="ill" viewBox="0 0 520 400" role="img" aria-label="A person at a laptop passing a page with two lines blacked out">
+      <path class="line m" d="M38 332c4-22 112-37 232-37s230 13 233 35c2 22-104 40-233 40S34 354 38 332z"/>
+      <path class="line w" d="M306 58l150-6 7 192-153 5z"/>
+      <path class="line" d="M332 96h94"/>
+      <rect class="k" x="332" y="120" width="72" height="15" rx="3"/><path class="line" d="M416 128h20"/>
+      <path class="line" d="M332 160h16"/><rect class="k" x="358" y="152" width="80" height="15" rx="3"/>
+      <path class="line" d="M332 192h86"/>
+      <path class="line m" d="M98 338c-4-72 10-120 52-124 41 2 59 47 59 122"/>
+      <circle class="line w" cx="152" cy="166" r="30"/>
+      <path class="line" d="M192 250c32-10 64-32 108-74"/>
+      <path class="line w" d="M196 300l98-5 9 46-100 5z"/>
+      <path class="line" d="M184 349l134-6"/>
+      <path class="line" d="M108 114l-14-17M130 98l-6-22M92 136l-22-8"/>
+      <circle class="line c" cx="462" cy="240" r="27"/><path class="line" d="M449 240l9 10 18-21"/>
+    </svg>
+  </figure>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     FEATURES
-     ═══════════════════════════════════════════════════════════ -->
-<section class="section" id="features">
-  <div class="section-inner">
-    <div class="section-label">Capabilities</div>
-    <h2 class="section-title">Built for the worst-case scenario</h2>
-    <p class="section-subtitle">Layered controls for accidental disclosure through supported text, document, upload, and AI-chat workflows.</p>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">&#x1f6e1;</div>
-        <h3>Real-Time Text Protection</h3>
-        <p>Can redact as you type and intercept supported Enter, form-submit, and send-button flows. Deterministic checks run after AI processing.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">&#x1f4c4;</div>
-        <h3>Document Redaction</h3>
-        <p>DOCX XML replacement preserving formatting. PDF text extraction and scanned-page OCR with pixel-level black box redaction. XLSX to CSV conversion.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">&#x1f5bc;</div>
-        <h3>Image OCR Redaction</h3>
-        <p>Tesseract.js extracts text from screenshots and photos. PII bounding boxes are mapped and covered with black rectangles. No hidden text layer.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">&#x1f916;</div>
-        <h3>AI Chat Guard</h3>
-        <p>Recognises common AI services (ChatGPT, Claude, Gemini, Copilot, Grok) and guards supported DOM submits on detected sites.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">&#x1f3a4;</div>
-        <h3>On-Device Voice Dictation</h3>
-        <p>When the browser's on-device audio model reports ready, a microphone button temporarily captures speech in memory, transcribes it locally, and redacts the result. No cloud transcription fallback is selected.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">&#x1f512;</div>
-        <h3>Classification Gate</h3>
-        <p>Reads supported Microsoft Information Protection metadata and blocks labels selected by the administrator before the redaction pipeline.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">&#x2601;</div>
-        <h3>Azure PII Integration</h3>
-        <p>Azure AI Language with delegated OAuth2 PKCE. Native document API for server-side PDF/DOCX redaction and managed-identity storage access.</p>
-      </div>
-    </div>
-
-    <div style="margin-top:48px">
-      <h3 style="font-size:16px;font-weight:600;color:var(--navy);margin-bottom:4px">Supported File Types</h3>
-      <p style="font-size:14px;color:var(--text-mid);margin-bottom:16px">Supported formats are explicitly inspected; unsupported or partially inspectable content is blocked by the fail-closed upload guard.</p>
-      <div class="file-types">
-        <span class="file-tag highlight">.docx</span>
-        <span class="file-tag highlight">.pdf</span>
-        <span class="file-tag highlight">.xlsx</span>
-        <span class="file-tag">.csv</span>
-        <span class="file-tag">.json</span>
-        <span class="file-tag">.xml</span>
-        <span class="file-tag">.yaml</span>
-        <span class="file-tag">.html</span>
-        <span class="file-tag">.md</span>
-        <span class="file-tag">.txt</span>
-        <span class="file-tag">.py</span>
-        <span class="file-tag">.js</span>
-        <span class="file-tag">.java</span>
-        <span class="file-tag">.sql</span>
-        <span class="file-tag">.env</span>
-        <span class="file-tag">.ini</span>
-        <span class="file-tag">.log</span>
-        <span class="file-tag highlight">.zip</span>
-        <span class="file-tag">.png</span>
-        <span class="file-tag">.jpg</span>
-        <span class="file-tag">.gif</span>
-        <span class="file-tag">.tiff</span>
-        <span class="file-tag">and other listed text formats</span>
-      </div>
-    </div>
+<p class="wrap proof">Local by default. No product telemetry. Free for registered charities.</p>
+<div class="band">
+  <div class="wrap stats">
+    <div class="stat"><b>17</b><span>Australian identifier patterns built in</span></div>
+    <div class="stat"><b>6</b><span>detection engines</span></div>
+    <div class="stat"><b>Local</b><span>default processing, in the browser</span></div>
+    <div class="stat"><b>Chrome + Edge</b><span>current desktop releases</span></div>
   </div>
-</section>
+</div>
 
-<div class="divider"></div>
-
-<!-- ═══════════════════════════════════════════════════════════
-     ENTERPRISE
-     ═══════════════════════════════════════════════════════════ -->
-<section class="section section-alt" id="enterprise">
-  <div class="section-inner">
-    <div class="section-label">Enterprise</div>
-    <h2 class="section-title">Designed for government &amp; enterprise</h2>
-    <p class="section-subtitle">Centrally managed configuration, Azure AD authentication, sensitivity classification enforcement, and deployment via GPO, Intune, or Google Workspace.</p>
-
-    <div class="ent-grid">
-      <div class="ent-card">
-        <h3>Managed Configuration</h3>
-        <p>Push settings via Chrome managed storage. Lock specific settings with an admin-only <code>_locked</code> map. Users see disabled controls with an "Admin" badge.</p>
-        <span class="tag">GPO &middot; Intune &middot; Workspace</span>
-      </div>
-      <div class="ent-card">
-        <h3>Azure AD OAuth2 PKCE</h3>
-        <p>No client secret is accepted. Users sign in through Microsoft Entra; short-lived delegated tokens auto-refresh, and tenant Conditional Access policies can apply.</p>
-        <span class="tag">Public-client PKCE</span>
-      </div>
-      <div class="ent-card">
-        <h3>Classification Gate</h3>
-        <p>Reads MSIP sensitivity labels from DOCX/XLSX files. Blocks PROTECTED and above from uploading to external services. Configurable blocked/warn lists.</p>
-        <span class="tag">Administrator-defined policy</span>
-      </div>
-      <div class="ent-card">
-        <h3>Detection Modes</h3>
-        <p>Auto (local-first), AI Only, Regex Only, Hosted Only, Cloud Only. Route redaction processing through organisation-controlled infrastructure when configured.</p>
-        <span class="tag">5 processing modes</span>
-      </div>
-    </div>
-
-    <div style="margin-top:48px">
-      <h3 style="font-size:16px;font-weight:600;color:var(--navy);margin-bottom:16px">Australian Government Classification Handling</h3>
-      <table class="class-table">
-        <thead>
-          <tr><th>Classification</th><th>Gate Action</th><th>Rationale</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>UNOFFICIAL</td><td><span class="badge badge-green">Allow</span></td><td>No restrictions</td></tr>
-          <tr><td>OFFICIAL</td><td><span class="badge badge-green">Allow</span></td><td>Standard business</td></tr>
-          <tr><td>OFFICIAL: Sensitive</td><td><span class="badge badge-amber">Warn</span></td><td>Caution advised</td></tr>
-          <tr><td>PROTECTED</td><td><span class="badge badge-red">Block</span></td><td>Must not leave controlled environment</td></tr>
-          <tr><td>SECRET</td><td><span class="badge badge-red">Block</span></td><td>Classified material</td></tr>
-          <tr><td>TOP SECRET</td><td><span class="badge badge-red">Block</span></td><td>Classified material</td></tr>
-        </tbody>
+<!-- Text protection -->
+<section class="wrap feature" id="features">
+  <div class="thread" aria-hidden="true"></div>
+  <div class="feature-text">
+    <p class="eyebrow">Text protection</p>
+    <h2 class="heading">Take the personal details out of your message before it is sent</h2>
+    <p class="lead">A name or a tax file number pasted into a chat box is gone the moment you press Enter. The extension can redact as you type, intercepts supported Enter, form-submit and send-button flows, and runs deterministic checks after any AI processing.</p>
+    <a class="link" href="/wiki/#text-protection"><span>Learn more</span><span class="sr"> about text protection</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
+  </div>
+  <div class="feature-visual" aria-hidden="true">
+    <div class="mock" style="position:relative">
+      <div class="mock-head"><span>New message <em>| chat.example</em></span><span class="pill">Guard on</span></div>
+      <div class="composer">Can you draft a reply to <span class="tok">[REDACTED_NAME]</span> about her refund? Her email is <span class="tok">[REDACTED_EMAIL]</span> and her TFN is <span class="tok">[REDACTED_TFN]</span>. She asked for a call on <span class="tok">[REDACTED_PHONE]</span>.</div>
+      <table>
+        <tr><th>Replaced</th><th>Found by</th><th class="num">Count</th></tr>
+        <tr><td>Name</td><td>Vector names</td><td class="num">1</td></tr>
+        <tr class="lit"><td>Tax file number</td><td>Regex engine</td><td class="num">1</td></tr>
+        <tr><td>Email</td><td>Regex engine</td><td class="num">1</td></tr>
+        <tr class="fade"><td>Phone (AU)</td><td>Regex engine</td><td class="num">1</td></tr>
       </table>
+      <div class="mock-foot"><span class="tag">Illustrative data</span><span class="quiet">Send</span></div>
+      <div class="tip" style="right:-28px;bottom:54px"><strong>4 items</strong>Replaced before submit</div>
+    </div>
+    <p class="note"><svg width="70" height="50" viewBox="0 0 70 50"><path class="pointer" d="M10 46C12 26 30 10 62 6"/><path class="pointer" d="M54 2l9 4-6 7"/></svg>Replaced as you type,<br>checked again when you send</p>
+  </div>
+</section>
+
+<!-- Documents -->
+<section class="wrap feature feature--flip">
+  <div class="thread" aria-hidden="true"></div>
+  <div class="feature-text">
+    <p class="eyebrow">Document redaction</p>
+    <h2 class="heading">Clean your documents before you upload them</h2>
+    <p class="lead">The file you attach usually holds more personal information than the message around it. The extension rewrites DOCX text in place and keeps the formatting, reads scanned pages and images with OCR, and covers what it finds with solid black boxes. There is no hidden text layer left underneath.</p>
+    <div class="filetypes" aria-label="Supported file types">
+      <span class="tag">.docx</span><span class="tag">.pdf</span><span class="tag">.xlsx</span><span class="tag">.zip</span><span class="tag">.csv</span><span class="tag">.json</span><span class="tag">.xml</span><span class="tag">.yaml</span><span class="tag">.html</span><span class="tag">.md</span><span class="tag">.txt</span><span class="tag">.py</span><span class="tag">.js</span><span class="tag">.java</span><span class="tag">.sql</span><span class="tag">.env</span><span class="tag">.ini</span><span class="tag">.log</span><span class="tag">.png</span><span class="tag">.jpg</span><span class="tag">.gif</span><span class="tag">.tiff</span><span class="tag">and other listed text formats</span>
+    </div>
+    <p class="lead" style="font-size:15px;line-height:22px;color:var(--ink-soft)">Supported formats are explicitly inspected. Unsupported or partially inspectable content is blocked by the fail-closed upload guard.</p>
+    <a class="link" href="/wiki/#upload-guard"><span>Learn more</span><span class="sr"> about document redaction</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
+  </div>
+  <div class="feature-visual" aria-hidden="true">
+    <div class="doc">
+      <div class="sheet">
+        <h3>Incident report</h3>
+        <p>Reported by <span class="bar" style="width:84px"></span> on 3 March 2026.</p>
+        <p>The client, <span class="bar" style="width:96px"></span>, born <span class="bar" style="width:62px"></span>, attended the office at 9:40am to dispute a payment.</p>
+        <p>Medicare number <span class="bar" style="width:88px"></span> was sighted and a copy was taken.</p>
+        <p>Follow-up letters go to <span class="bar" style="width:150px"></span>.</p>
+        <span class="tag" style="font-family:var(--font-sans)">Illustrative data</span>
+      </div>
+      <div class="mock">
+        <div class="mock-head"><span>Found on page 1</span><em>scanned PDF</em></div>
+        <table>
+          <tr><td>Name</td><td class="num"><span class="tag tag--good">Covered</span></td></tr>
+          <tr><td>Name</td><td class="num"><span class="tag tag--good">Covered</span></td></tr>
+          <tr><td>Date of birth</td><td class="num"><span class="tag tag--good">Covered</span></td></tr>
+          <tr><td>Medicare number</td><td class="num"><span class="tag tag--good">Covered</span></td></tr>
+          <tr><td>Street address</td><td class="num"><span class="tag tag--good">Covered</span></td></tr>
+        </table>
+      </div>
+      <div class="tip" style="left:8%;bottom:0"><strong>5 of 5</strong>Blacked out on this device</div>
+    </div>
+    <p class="note" style="margin-left:30%"><svg width="60" height="50" viewBox="0 0 60 50"><path class="pointer" d="M44 46C46 30 36 16 14 6"/><path class="pointer" d="M13 15l1-10 10 2"/></svg>Scanned pages are read<br>and covered in the browser</p>
+  </div>
+</section>
+
+<!-- Classification gate -->
+<section class="wrap feature">
+  <div class="thread" aria-hidden="true"></div>
+  <div class="feature-text">
+    <p class="eyebrow">Classification gate</p>
+    <h2 class="heading">Stop PROTECTED documents at the browser</h2>
+    <p class="lead">A sensitivity label only helps if something reads it before the file leaves. The extension reads supported Microsoft Information Protection metadata from DOCX and XLSX files, blocks the labels your administrator selects, and does it before the redaction pipeline runs. A blocked upload has no skip option.</p>
+    <a class="link" href="/wiki/#provider-purview"><span>Learn more</span><span class="sr"> about the classification gate</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
+  </div>
+  <div class="feature-visual">
+    <div class="mock" style="position:relative">
+      <div class="mock-head"><span>Australian Government classification handling</span></div>
+      <table>
+        <tr><th>Classification</th><th>Gate action</th><th>Rationale</th></tr>
+        <tr><td>UNOFFICIAL</td><td><span class="tag tag--good">Allow</span></td><td>No restrictions</td></tr>
+        <tr><td>OFFICIAL</td><td><span class="tag tag--good">Allow</span></td><td>Standard business</td></tr>
+        <tr><td>OFFICIAL: Sensitive</td><td><span class="tag tag--warm">Warn</span></td><td>Caution advised</td></tr>
+        <tr class="lit"><td>PROTECTED</td><td><span class="tag tag--solid">Block</span></td><td>Must not leave controlled environment</td></tr>
+        <tr><td>SECRET</td><td><span class="tag tag--solid">Block</span></td><td>Classified material</td></tr>
+        <tr><td>TOP SECRET</td><td><span class="tag tag--solid">Block</span></td><td>Classified material</td></tr>
+      </table>
+      <div class="mock-foot"><span class="tag">Blocked and warned lists are configurable</span></div>
+      <div class="tip" style="right:-28px;bottom:-52px" aria-hidden="true"><strong>Upload blocked</strong>Label read: PROTECTED</div>
+    </div>
+    <p class="note" style="margin-right:30%" aria-hidden="true"><svg width="70" height="50" viewBox="0 0 70 50"><path class="pointer" d="M10 46C12 26 30 10 62 6"/><path class="pointer" d="M54 2l9 4-6 7"/></svg>Read from the file's own label,<br>checked locally</p>
+  </div>
+</section>
+
+<div class="wrap also">
+  <div><h3>AI chat guard</h3><p>Recognises common AI services, including ChatGPT, Claude, Gemini, Copilot and Grok, and guards supported submits on the sites it detects.</p></div>
+  <div><h3>On-device dictation</h3><p>When the browser's on-device audio model reports ready, a microphone button holds speech in memory, transcribes it locally and redacts the result. No cloud transcription fallback is selected.</p></div>
+  <div><h3>Azure PII, if you choose it</h3><p>Azure AI Language with delegated OAuth2 PKCE, and the native document API for server-side PDF and DOCX redaction. Off until you configure it.</p></div>
+</div>
+
+<!-- Enterprise -->
+<div class="band" id="enterprise">
+  <section class="wrap services">
+    <p class="eyebrow">Enterprise</p>
+    <h2 class="title">Roll it out from the tools you already manage browsers with</h2>
+    <p class="lead">Buying a control is the easy part. Getting it onto every browser with the same settings is the work. The extension takes its configuration from Chromium managed storage, signs people in through Microsoft Entra, and can send redaction through infrastructure your organisation controls.</p>
+    <div class="stats" style="padding-left:0;padding-right:0">
+      <div class="stat"><b>3</b><span>ways to deploy: GPO, Intune, Google Workspace</span></div>
+      <div class="stat"><b>5</b><span>processing modes, from local only to cloud only</span></div>
+      <div class="stat"><b>None</b><span>client secrets accepted</span></div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-top" aria-hidden="true">{
+  "detectionMode": "auto",
+  "uploadGuard": { "enabled": true },
+  <b>"_locked"</b>: { "detectionMode": true }
+}</div>
+        <div class="card-body"><h3>Managed configuration</h3><p>Push settings through Chrome managed storage and lock individual settings with an admin-only <code>_locked</code> map. People see the control disabled, with an "Admin" badge.</p></div>
+      </div>
+      <div class="card">
+        <div class="card-top" aria-hidden="true">Sign in with Microsoft Entra
+  flow      <b>public-client PKCE</b>
+  secret    none accepted
+  tokens    short-lived, auto-refresh</div>
+        <div class="card-body"><h3>Entra sign-in with PKCE</h3><p>No client secret is accepted. People sign in through Microsoft Entra, short-lived delegated tokens refresh on their own, and your tenant's Conditional Access policies can apply.</p></div>
+      </div>
+    </div>
+    <div class="links">
+      <a class="link" href="/wiki/#enterprise-deployment"><span>Read the deployment guide</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
+      <a class="link" href="/wiki/#detection-modes"><span>See the five detection modes</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
+    </div>
+  </section>
+</div>
+
+<!-- Pricing -->
+<section class="wrap plain pricing" id="pricing">
+  <div>
+    <p class="eyebrow">Pricing</p>
+    <h2 class="heading">Free for charities, so they can protect the people who rely on them</h2>
+    <p class="lead">Charities hold the names, health details and case notes of people who came to them for help. We support the not-for-profit and charity sector by making Loose Lips Sink Ships free to use, with every feature, so that protecting the people a charity is entrusted to protect never depends on a budget line.</p>
+    <p class="promise">Everyone else uses it under a paid licence. That is what keeps it free for charities.</p>
+    <a class="link" href="/wiki/#licence-terms"><span>Read the licence terms</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
+  </div>
+  <div>
+    <div class="mock">
+      <table>
+        <tr><th>Who you are</th><th>Price (AUD)</th></tr>
+        <tr class="lit"><td>Registered charities<small>Registered with the Australian Charities and Not-for-profits Commission and shown on the ACNC Charity Register. Every feature, any number of people.</small></td><td><span class="price">Free</span></td></tr>
+        <tr><td>Business and government, 50 to 999 people<small>Minimum of 50 people.</small></td><td><span class="price">A$40.80 <small>per person, per year</small></span></td></tr>
+        <tr><td>Business and government, 1,000 to 4,999 people</td><td><span class="price">A$30.60 <small>per person, per year</small></span></td></tr>
+        <tr><td>Business and government, 5,000 people or more</td><td><span class="price">A$21.25 <small>per person, per year</small></span></td></tr>
+        <tr><td>Schools, universities and other education providers<small>Education has its own pricing, including for providers that are registered charities.</small></td><td><a class="link" style="font-size:14px" href="https://blackmountainai.com.au"><span>Talk to us</span></a></td></tr>
+      </table>
+      <div class="mock-foot">Prices are in Australian dollars and exclude GST. The source code stays available under the Functional Source License.</div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
+<!-- Limits -->
+<section class="wrap plain" style="padding-top:var(--space-24)">
+  <div>
+    <p class="eyebrow">Limits</p>
+    <h2 class="heading">Know what it will not do for you</h2>
+    <p class="lead">This is a control that reduces accidental disclosure. Treat it as one layer.</p>
+    <a class="link" href="/wiki/#security-assurance"><span>Read the security assurance</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
+  </div>
+  <ul class="limits">
+    <li>It is not a network firewall.</li>
+    <li>It cannot guarantee that every identifier is detected.</li>
+    <li>A website can observe or transmit text while it is typed.</li>
+    <li>High-assurance deployments should combine it with browser policy, egress controls, endpoint DLP, testing and your own handling procedures.</li>
+  </ul>
+</section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     PRIVACY POLICY
-     ═══════════════════════════════════════════════════════════ -->
-<section class="section" id="privacy">
-  <div class="section-inner">
-    <div class="section-label">Legal</div>
-    <h2 class="section-title">Privacy Policy</h2>
-    <p class="section-subtitle">Last updated: October 2026</p>
+<!-- Support -->
+<section class="wrap plain" id="support" style="padding-top:var(--space-24);padding-bottom:var(--space-40)">
+  <div>
+    <p class="eyebrow">Support</p>
+    <h2 class="heading">Answers to what people ask before they install</h2>
+    <a class="link" href="/wiki/#report-a-problem"><span>Report a bug or ask for a feature</span><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h16M12 1l5 5-5 5"/></svg></a>
+  </div>
+  <div class="faq">
+    <details><summary>What does it cost?</summary><p>It is free for charities registered with the Australian Charities and Not-for-profits Commission. Businesses and government agencies pay per person, per year, in Australian dollars. Schools, universities and other education providers have their own pricing. See <a href="#pricing">pricing</a>.</p></details>
+    <details><summary>Does the extension send my data to the cloud?</summary><p>No, not by default. Regex, vector detection, OCR, and any available browser on-device model run locally. Cloud or organisation-hosted providers are activated only when a user or administrator explicitly configures them.</p></details>
+    <details><summary>Which browsers are supported?</summary><p>Current desktop releases of Google Chrome and Microsoft Edge are supported. Browser on-device AI and dictation are optional, capability-detected features; local regex and document protection work when those preview APIs are unavailable.</p></details>
+    <details><summary>How do I check on-device AI?</summary><p>Open the extension popup. It reports the browser model as ready, downloading, or unavailable. Chrome and Edge provide different local models and release-channel requirements; the extension uses the common Prompt API and falls back safely when it is absent.</p></details>
+    <details><summary>What PII types are detected?</summary><p>17 built-in Australian patterns: Email, Phone (AU &amp; International), Street Address, Postcode, TFN, ABN, ACN, Credit Card, BSB, Bank Account, Medicare Number, Passport, Driver Licence, Date of Birth, IPv4, and IPv6. You can add custom patterns via the Settings page.</p></details>
+    <details><summary>Can my organisation manage settings centrally?</summary><p>Yes. The extension supports Chromium managed storage in Chrome and Edge. Administrators can force-install it, push configuration, and lock settings through GPO, Microsoft Intune, Microsoft Edge management, or Google Workspace.</p></details>
+    <details><summary>How does the classification gate work?</summary><p>The extension reads Microsoft Information Protection (MSIP) sensitivity labels from DOCX and XLSX files. If a document is labelled PROTECTED, SECRET, or TOP SECRET (configurable), the upload is blocked outright with a red overlay. No skip option — the block is absolute.</p></details>
+    <details><summary>Does it work on all websites?</summary><p>By default, yes. You can restrict it to specific sites via whitelist mode (e.g., <code>*.gov.au</code>) or exclude sites via blacklist mode. AI Chat Guard automatically activates on 30+ detected AI services.</p></details>
+    <details><summary>How do I report a bug or request a feature?</summary><p>Follow the steps under <a href="/wiki/#report-a-problem">Report a problem</a> in the documentation. Enable debug logging (Settings &rarr; Troubleshooting) and include the console output for bug reports.</p></details>
+  </div>
+</section>
 
+<!-- Privacy policy: wording unchanged -->
+<div class="band" id="privacy">
+  <section class="wrap policy">
+    <p class="eyebrow">Legal</p>
+    <h2 class="title">Privacy Policy</h2>
+    <p style="color:var(--ink-muted)">Last updated: October 2026</p>
     <div class="prose">
       <h3>Overview</h3>
       <p>Loose Lips Sink Ships ("the Extension") is a browser extension for Google Chrome and Microsoft Edge that detects and redacts personally identifiable information (PII) in text, documents, and images. This privacy policy explains what data the Extension accesses, how it is processed, and where it is stored.</p>
@@ -542,86 +563,82 @@ footer{
       <p>We may update this privacy policy from time to time. Changes will be posted on this page with an updated revision date. Continued use of the Extension after changes constitutes acceptance of the updated policy.</p>
 
       <h3>Contact</h3>
-      <p>For privacy questions or concerns, contact us via the <a href="https://github.com/bmaidev/looselipssinkships.extension/issues" style="color:var(--navy)">GitHub Issues</a> page.</p>
+      <p>For privacy questions or concerns, contact us via the <a href="/wiki/#report-a-problem">Report a problem</a> page in the documentation.</p>
+    </div>
+  </section>
+</div>
+
+<!-- Closing -->
+<div class="closing-wrap wrap">
+  <div class="closing">
+    <div class="ghost" aria-hidden="true"><i></i><i></i><i></i></div>
+    <svg class="ill" width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
+      <path class="line w" d="M24 18l92-4 5 112-94 4z"/>
+      <path class="line" d="M42 42h54"/><rect class="k" x="42" y="58" width="46" height="12" rx="3"/><path class="line" d="M96 64h8"/>
+      <rect class="k" x="56" y="82" width="48" height="12" rx="3"/><path class="line" d="M42 88h6"/>
+      <circle class="line" cx="118" cy="120" r="20" style="fill:var(--mist)"/><path class="line" d="M108 120l7 8 14-16"/>
+    </svg>
+    <div>
+      <h2 class="title">Let's get it onto your team's browsers.</h2>
+      <p>Install it from the Chrome Web Store and the local engines work straight away. It is free for registered charities. If you manage a fleet, the deployment guide covers GPO, Intune and Google Workspace.</p>
+      <a class="btn" href="https://chromewebstore.google.com/detail/loose-lips-sink-ships/bkjmleaamcpimcnlgfcejocbfgbhgldp" target="_blank" rel="noopener">Add to Chrome</a>
     </div>
   </div>
-</section>
+</div>
 
-<div class="divider"></div>
+</main>
 
-<!-- ═══════════════════════════════════════════════════════════
-     SUPPORT / FAQ
-     ═══════════════════════════════════════════════════════════ -->
-<section class="section section-alt" id="support">
-  <div class="section-inner">
-    <div class="section-label">Support</div>
-    <h2 class="section-title">Frequently Asked Questions</h2>
-    <p class="section-subtitle">Common questions about installation, configuration, and troubleshooting.</p>
-
-    <div class="faq-list">
-      <div class="faq-item">
-        <div class="faq-q">Does the extension send my data to the cloud?</div>
-        <div class="faq-a">No, not by default. Regex, vector detection, OCR, and any available browser on-device model run locally. Cloud or organisation-hosted providers are activated only when a user or administrator explicitly configures them.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Which browsers are supported?</div>
-        <div class="faq-a">Current desktop releases of Google Chrome and Microsoft Edge are supported. Browser on-device AI and dictation are optional, capability-detected features; local regex and document protection work when those preview APIs are unavailable.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How do I check on-device AI?</div>
-        <div class="faq-a">Open the extension popup. It reports the browser model as ready, downloading, or unavailable. Chrome and Edge provide different local models and release-channel requirements; the extension uses the common Prompt API and falls back safely when it is absent.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">What PII types are detected?</div>
-        <div class="faq-a">17 built-in Australian patterns: Email, Phone (AU &amp; International), Street Address, Postcode, TFN, ABN, ACN, Credit Card, BSB, Bank Account, Medicare Number, Passport, Driver Licence, Date of Birth, IPv4, and IPv6. You can add custom patterns via the Settings page.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Can my organisation manage settings centrally?</div>
-        <div class="faq-a">Yes. The extension supports Chromium managed storage in Chrome and Edge. Administrators can force-install it, push configuration, and lock settings through GPO, Microsoft Intune, Microsoft Edge management, or Google Workspace.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How does the classification gate work?</div>
-        <div class="faq-a">The extension reads Microsoft Information Protection (MSIP) sensitivity labels from DOCX and XLSX files. If a document is labelled PROTECTED, SECRET, or TOP SECRET (configurable), the upload is blocked outright with a red overlay. No skip option — the block is absolute.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Does it work on all websites?</div>
-        <div class="faq-a">By default, yes. You can restrict it to specific sites via whitelist mode (e.g., <code>*.gov.au</code>) or exclude sites via blacklist mode. AI Chat Guard automatically activates on 30+ detected AI services.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How do I report a bug or request a feature?</div>
-        <div class="faq-a">Open an issue on the <a href="https://github.com/bmaidev/looselipssinkships.extension/issues" style="color:var(--navy)">GitHub Issues</a> page. Enable debug logging (Settings &rarr; Troubleshooting) and include the console output for bug reports.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     FOOTER
-     ═══════════════════════════════════════════════════════════ -->
 <footer>
-  <div class="footer-inner">
-    <div class="footer-brand">Loose Lips Sink Ships</div>
-    <ul class="footer-links">
-      <li><a href="#privacy">Privacy Policy</a></li>
-      <li><a href="#support">Support</a></li>
-      <li><a href="#enterprise">Enterprise</a></li>
-      <li><a href="/wiki/">Documentation</a></li>
-      <li><a href="https://github.com/bmaidev/looselipssinkships.extension">GitHub</a></li>
-    </ul>
-    <div class="footer-copy">
-      A product of <a href="https://blackmountainai.com.au" style="color:rgba(255,255,255,.45);text-decoration:underline">Black Mountain AI</a> &middot; Functional Source License (FSL-1.1-MIT) &middot; Built for Australian government and enterprise environments.
+  <div class="wrap foot">
+    <div class="panel panel--mark"><span class="mark">Loose Lips Sink Ships</span></div>
+    <div class="panel cols">
+      <div><h3>Product</h3><ul>
+        <li><a href="#features">Text protection</a></li>
+        <li><a href="#enterprise">Enterprise</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="/wiki/">Documentation</a></li>
+      </ul></div>
+      <div><h3>Trust</h3><ul>
+        <li><a href="#privacy">Privacy Policy</a></li>
+        <li><a href="/wiki/#security-assurance">Security assurance</a></li>
+        <li><a href="/wiki/#licence-terms">Licence terms</a></li>
+      </ul></div>
+      <div><h3>Help</h3><ul>
+        <li><a href="#support">Support</a></li>
+        <li><a href="/wiki/#report-a-problem">Report an issue</a></li>
+      </ul></div>
     </div>
+    <p class="panel legal">A product of <a href="https://blackmountainai.com.au">Black Mountain AI</a> &middot; Functional Source License (FSL-1.1-MIT) &middot; Built for Australian government and enterprise environments.</p>
   </div>
 </footer>
 
-<!-- ── FAQ Toggle ──────────────────────────────────────────── -->
 <script>
-document.querySelectorAll('.faq-q').forEach(q => {
-  q.addEventListener('click', () => {
-    const item = q.parentElement;
-    item.classList.toggle('open');
-  });
-});
+(function () {
+  var words = ['names', 'addresses', 'phone numbers', 'bank details', 'passports', 'licences'];
+  var swap = document.getElementById('swap');
+  var dashes = document.getElementById('dashes');
+  if (!swap || !dashes || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var i = 0, timer = null;
+  words.forEach(function (_, n) { var d = document.createElement('i'); if (n === 0) d.className = 'on'; dashes.appendChild(d); });
+  var pause = document.createElement('button');
+  pause.type = 'button';
+  dashes.removeAttribute('aria-hidden');
+  function label() { pause.textContent = timer ? 'Pause' : 'Play'; pause.setAttribute('aria-label', timer ? 'Pause the rotating headline' : 'Play the rotating headline'); }
+  function show(n) {
+    swap.classList.add('out');
+    setTimeout(function () {
+      i = n % words.length;
+      swap.textContent = words[i];
+      dashes.querySelectorAll('i').forEach(function (d, k) { d.className = k === i ? 'on' : ''; });
+      swap.classList.remove('out');
+    }, 350);
+  }
+  function start() { timer = setInterval(function () { show(i + 1); }, 2800); label(); }
+  function stop() { clearInterval(timer); timer = null; label(); }
+  pause.addEventListener('click', function () { if (timer) stop(); else start(); });
+  dashes.appendChild(pause);
+  start();
+})();
 </script>
 </body>
 </html>

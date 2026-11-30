@@ -1,333 +1,141 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wiki — Loose Lips Sink Ships</title>
+<title>Documentation | Loose Lips Sink Ships</title>
 <meta name="description" content="Support documentation for the Loose Lips Sink Ships extension for Google Chrome and Microsoft Edge.">
+<meta name="theme-color" content="#14343b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+/* Paper & Ink. Same tokens as the landing page. */
 :root{
-  --navy:#1a3a5c;--navy-deep:#0f2a44;--navy-light:#244e78;
-  --green:#22c55e;--green-dark:#16a34a;--green-glow:rgba(34,197,94,.12);
-  --bg:#f0f2f5;--bg-warm:#f7f8fa;--white:#ffffff;
-  --text:#1a1a2e;--text-mid:#4b5563;--text-light:#6b7280;--text-faint:#9ca3af;
-  --border:#e5e7eb;--border-light:#f3f4f6;
-  --red:#dc2626;--amber:#f59e0b;
-  --radius:10px;
-  --sidebar-w:270px;
+  --paper:#fff9ee;--white:#ffffff;--ink:#14343b;--ink-panel:#203e45;--ink-soft:#2b484f;--ink-muted:#60767b;
+  --ink-faint:#a1aeb1;--hairline:#e6ecea;--mist:#c6d5d1;--mist-200:#e8eeed;--mist-100:#f4f7f6;
+  --clay:#b09670;--clay-text:#7d6441;--clay-100:#efeae2;--ice:#a6fff8;--azure:#7fe2d4;
+  --teal:#1f9c8f;--teal-text:#0b6b63;--teal-wash:#ddf7f3;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;
+  --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-xl:24px;--radius-pill:999px;
+  --shadow-card:0 12px 32px rgba(20,52,59,.08);
+  --font-sans:"Hanken Grotesk",system-ui,Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sidebar-w:280px;--nav-h:68px;
 }
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{
-  font-family:'DM Sans',system-ui,sans-serif;
-  background:var(--bg);color:var(--text);
-  line-height:1.6;-webkit-font-smoothing:antialiased;
-}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{font-family:var(--font-sans);font-size:14px;line-height:20px;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-/* ── NAV ───────────────────────────────────────────────── */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  background:rgba(15,42,68,.97);backdrop-filter:blur(12px);
-  border-bottom:1px solid rgba(255,255,255,.06);
-}
-.nav-inner{
-  max-width:1400px;margin:0 auto;padding:0 24px;
-  display:flex;align-items:center;justify-content:space-between;height:64px;
-}
-.nav-brand{
-  font-family:'Instrument Serif',serif;font-size:18px;color:var(--white);
-  letter-spacing:-.02em;text-decoration:none;
-}
-.nav-brand span{color:var(--green);font-style:italic}
-.nav-links{display:flex;gap:24px;list-style:none;align-items:center}
-.nav-links a{
-  color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;
-  font-weight:500;letter-spacing:.4px;text-transform:uppercase;
-  transition:color .2s;
-}
-.nav-links a:hover{color:var(--white)}
-.nav-cta{
-  background:var(--green);color:var(--navy-deep);
-  padding:8px 20px;border-radius:6px;font-size:13px;font-weight:600;
-  text-decoration:none;transition:background .2s;letter-spacing:.3px;
-}
-.nav-cta:hover{background:#2dd66a}
-.hamburger{
-  display:none;background:none;border:none;cursor:pointer;padding:4px;
-  color:var(--white);
-}
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--white);border-bottom:1px solid var(--hairline)}
+.nav-inner{max-width:1440px;margin:0 auto;padding:0 var(--space-6);display:flex;align-items:center;gap:var(--space-8);height:var(--nav-h)}
+.nav-brand{display:inline-flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.4px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav-brand::before{content:"";width:22px;height:9px;border-radius:var(--radius-sm);background:var(--ink)}
+.nav-brand span{color:var(--ink-muted)}
+.nav-links{display:flex;gap:var(--space-8);list-style:none;align-items:center;font-size:16px;margin-left:var(--space-4)}
+.nav-links a{color:var(--ink);text-decoration:none}
+.nav-links a:hover{text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:6px}
+.nav-cta{margin-left:auto;font:400 15px/15px var(--font-sans);letter-spacing:-.15px;color:var(--ink);background:var(--ice);border:1px solid var(--ink);border-radius:var(--radius-pill);padding:13px var(--space-6);text-decoration:none;white-space:nowrap;transition:background .18s ease}
+.nav-cta:hover{background:var(--azure)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:var(--space-1);color:var(--ink)}
 .hamburger svg{display:block}
-@media(max-width:900px){
-  .nav-links{display:none}
-  .hamburger{display:block}
-}
 
-/* ── LAYOUT ────────────────────────────────────────────── */
-.wiki-layout{
-  display:flex;margin-top:64px;min-height:calc(100vh - 64px);
-}
+/* Layout */
+.wiki-layout{display:flex;margin-top:var(--nav-h);min-height:calc(100vh - var(--nav-h))}
+.sidebar{position:fixed;top:var(--nav-h);left:0;bottom:0;width:var(--sidebar-w);background:var(--white);border-right:1px solid var(--hairline);overflow-y:auto;padding:var(--space-6) 0 80px;z-index:100;transition:transform .3s ease}
+.sidebar-section{margin-bottom:var(--space-1)}
+.sidebar-heading{display:flex;align-items:center;justify-content:space-between;padding:var(--space-2) var(--space-6);font-size:11px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--clay-text);cursor:pointer;user-select:none}
+.sidebar-heading:hover{color:var(--ink)}
+.sidebar-heading::after{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s;flex-shrink:0}
+.sidebar-section.collapsed .sidebar-heading::after{transform:rotate(-45deg)}
+.sidebar-links{list-style:none;overflow:hidden;transition:max-height .3s ease}
+.sidebar-section.collapsed .sidebar-links{max-height:0 !important}
+.sidebar-links a{display:block;padding:5px var(--space-6) 5px var(--space-8);font-size:14px;line-height:20px;color:var(--ink-soft);text-decoration:none;border-left:2px solid var(--white)}
+.sidebar-links a:hover{color:var(--ink);background:var(--mist-100);border-left-color:var(--mist-100)}
+.sidebar-links a.active{color:var(--ink);background:var(--paper);border-left-color:var(--clay)}
 
-/* ── SIDEBAR ───────────────────────────────────────────── */
-.sidebar{
-  position:fixed;top:64px;left:0;bottom:0;
-  width:var(--sidebar-w);
-  background:var(--white);
-  border-right:1px solid var(--border);
-  overflow-y:auto;
-  padding:24px 0 80px;
-  z-index:100;
-  transition:transform .3s ease;
-}
-.sidebar-section{
-  margin-bottom:4px;
-}
-.sidebar-heading{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:8px 20px;
-  font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
-  color:var(--text-faint);cursor:pointer;user-select:none;
-  transition:color .15s;
-}
-.sidebar-heading:hover{color:var(--navy)}
-.sidebar-heading::after{
-  content:'';width:6px;height:6px;border-right:1.5px solid currentColor;
-  border-bottom:1.5px solid currentColor;transform:rotate(45deg);
-  transition:transform .2s;flex-shrink:0;
-}
-.sidebar-section.collapsed .sidebar-heading::after{
-  transform:rotate(-45deg);
-}
-.sidebar-links{
-  list-style:none;overflow:hidden;transition:max-height .3s ease;
-}
-.sidebar-section.collapsed .sidebar-links{
-  max-height:0 !important;
-}
-.sidebar-links a{
-  display:block;padding:5px 20px 5px 28px;
-  font-size:13px;color:var(--text-mid);text-decoration:none;
-  border-left:2px solid transparent;
-  transition:all .15s;
-}
-.sidebar-links a:hover{
-  color:var(--navy);background:var(--bg);border-left-color:var(--green);
-}
-.sidebar-links a.active{
-  color:var(--navy);font-weight:600;background:var(--green-glow);
-  border-left-color:var(--green);
-}
+.content{flex:1;margin-left:var(--sidebar-w);margin-top:var(--nav-h);padding:var(--space-16) var(--space-16) 120px;max-width:calc(100% - var(--sidebar-w))}
+.content-inner{max-width:820px}
 
-/* ── CONTENT ───────────────────────────────────────────── */
-.content{
-  flex:1;margin-left:var(--sidebar-w);
-  padding:48px 48px 120px;
-  max-width:calc(100% - var(--sidebar-w));
-}
-.content-inner{
-  max-width:860px;
-}
-
-/* ── PROSE ─────────────────────────────────────────────── */
-.content h1{
-  font-family:'Instrument Serif',serif;font-size:clamp(32px,5vw,44px);
-  color:var(--navy);line-height:1.15;letter-spacing:-.02em;
-  margin-bottom:12px;
-}
-.content h2{
-  font-family:'Instrument Serif',serif;font-size:28px;
-  color:var(--navy);line-height:1.2;letter-spacing:-.01em;
-  margin:64px 0 16px;padding-top:24px;
-  border-top:1px solid var(--border);
-}
-.content h2:first-of-type{border-top:none;margin-top:32px}
-.content h3{
-  font-size:18px;font-weight:600;color:var(--navy);
-  margin:32px 0 10px;
-}
-.content h4{
-  font-size:15px;font-weight:600;color:var(--navy-light);
-  margin:24px 0 8px;
-}
-.content p,.content li{
-  font-size:15px;color:var(--text-mid);line-height:1.8;
-  margin-bottom:12px;
-}
-.content ul,.content ol{padding-left:20px;margin-bottom:16px}
+/* Prose */
+.content h1{font-size:clamp(34px,4vw,44px);line-height:1;letter-spacing:-.02em;font-weight:400;margin-bottom:var(--space-4)}
+.content h1::before{content:"Documentation";display:block;font-size:13px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--clay-text);margin-bottom:var(--space-4)}
+.content h2{font-size:32px;line-height:36px;letter-spacing:-.5px;font-weight:400;margin:var(--space-24) 0 var(--space-4);padding-top:var(--space-8);border-top:1px solid var(--clay)}
+.content h2:first-of-type{margin-top:var(--space-12)}
+.content h3{font-size:22px;line-height:28px;letter-spacing:-.2px;font-weight:400;margin:var(--space-12) 0 var(--space-3)}
+.content h4{font-size:16px;line-height:22px;font-weight:600;margin:var(--space-6) 0 var(--space-2)}
+.content p,.content li{font-size:16px;line-height:25px;color:var(--ink-soft);margin-bottom:var(--space-3)}
+.content ul,.content ol{padding-left:20px;margin-bottom:var(--space-4)}
 .content li{margin-bottom:6px}
-.content strong{color:var(--text);font-weight:600}
-.content a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
-.content a:hover{color:var(--green-dark)}
+.content strong{color:var(--ink);font-weight:600}
+.content a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--clay);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.content a:hover{text-decoration-color:var(--ink)}
+.lead{font-size:18px !important;line-height:25px !important;color:var(--ink) !important;max-width:620px;margin-bottom:var(--space-8) !important}
 
-.lead{
-  font-size:17px;color:var(--text-mid);max-width:640px;line-height:1.7;
-  margin-bottom:32px;
-}
+.content code{font-family:var(--font-mono);font-size:.84em;background:var(--white);border:1px solid var(--hairline);padding:1px 5px;border-radius:var(--radius-sm);color:var(--ink);overflow-wrap:anywhere}
+pre{background:var(--ink);color:var(--white);padding:var(--space-6);border-radius:var(--radius-lg);overflow-x:auto;margin:var(--space-4) 0 var(--space-6);font-family:var(--font-mono);font-size:13px;line-height:21px}
+.content pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;overflow-wrap:normal}
+.code-label{font-size:10px;line-height:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--clay-text);margin-bottom:var(--space-1);display:block}
 
-/* ── INLINE CODE ───────────────────────────────────────── */
-.content code{
-  font-family:'JetBrains Mono',monospace;font-size:13px;
-  background:var(--bg);padding:2px 6px;border-radius:3px;
-  color:var(--navy);
-}
+/* Tables: the same card as the product mocks on the landing page */
+.wiki-table,.settings-table{width:100%;border-collapse:separate;border-spacing:0;margin:var(--space-4) 0 var(--space-6);font-size:14px;line-height:20px;background:var(--white);border:1px solid var(--hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);overflow:hidden}
+.wiki-table th,.settings-table th{text-align:left;padding:var(--space-3) var(--space-4);font-size:10px;line-height:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:400;color:var(--ink-muted);border-bottom:1px solid var(--hairline);white-space:nowrap}
+.wiki-table td,.settings-table td{padding:10px var(--space-4);border-bottom:1px solid var(--hairline);color:var(--ink-soft);vertical-align:top;font-size:14px;line-height:20px}
+.wiki-table tr:last-child td,.settings-table tr:last-child td{border-bottom:none}
+.wiki-table tr:hover td,.settings-table tr:hover td{background:var(--mist-100)}
+.settings-table{font-size:13px}
+.settings-table td{font-size:13px;padding:var(--space-2) var(--space-3)}
+.settings-table code{white-space:nowrap}
+.settings-table .type{font-family:var(--font-mono);font-size:11px;color:var(--teal-text)}
 
-/* ── CODE BLOCK ────────────────────────────────────────── */
-pre{
-  background:var(--navy-deep);color:rgba(255,255,255,.85);
-  padding:20px 24px;border-radius:var(--radius);
-  overflow-x:auto;margin:16px 0 24px;
-  font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;
-  border:1px solid rgba(255,255,255,.06);
-}
-pre code{
-  background:none;padding:0;color:inherit;font-size:inherit;
-}
-.code-label{
-  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;
-  color:var(--green);letter-spacing:1px;text-transform:uppercase;
-  margin-bottom:4px;display:block;
-}
+.badge{display:inline-block;padding:2px 6px;border-radius:var(--radius-sm);font-size:10px;line-height:12px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--hairline);background:var(--mist-100);color:var(--ink-muted);white-space:nowrap}
+.badge-green{background:var(--teal-wash);color:var(--teal-text);border-color:var(--teal)}
+.badge-amber{background:var(--clay-100);color:var(--clay-text);border-color:var(--clay)}
+.badge-red{background:var(--ink);color:var(--white);border-color:var(--ink)}
 
-/* ── TABLES ────────────────────────────────────────────── */
-.wiki-table{
-  width:100%;border-collapse:collapse;margin:16px 0 24px;
-  font-size:14px;
-}
-.wiki-table th{
-  text-align:left;padding:12px 16px;font-size:11px;
-  letter-spacing:.5px;text-transform:uppercase;color:var(--text-faint);
-  border-bottom:2px solid var(--border);font-weight:600;
-  background:var(--bg-warm);
-}
-.wiki-table td{
-  padding:10px 16px;border-bottom:1px solid var(--border-light);
-  color:var(--text-mid);vertical-align:top;
-}
-.wiki-table tr:last-child td{border-bottom:none}
-.wiki-table tr:hover td{background:var(--bg-warm)}
-.wiki-table code{font-size:12px}
-
-/* ── BADGES ────────────────────────────────────────────── */
-.badge{
-  display:inline-block;padding:2px 10px;border-radius:4px;
-  font-size:11px;font-weight:700;letter-spacing:.3px;
-}
-.badge-green{background:#d1fae5;color:#065f46}
-.badge-amber{background:#fef3c7;color:#92400e}
-.badge-red{background:#fee2e2;color:#991b1b}
-.badge-blue{background:#dbeafe;color:#1e40af}
-.badge-gray{background:var(--bg);color:var(--text-light)}
-
-/* ── CALLOUT ───────────────────────────────────────────── */
-.callout{
-  padding:16px 20px;border-radius:var(--radius);margin:16px 0 24px;
-  font-size:14px;line-height:1.7;
-  border-left:3px solid;
-}
-.callout p{margin-bottom:4px}
+.callout{padding:var(--space-4) var(--space-6);border-radius:var(--radius-md);margin:var(--space-4) 0 var(--space-6);border:1px solid var(--hairline);background:var(--white)}
+.callout p{font-size:15px;line-height:23px;margin-bottom:var(--space-1);color:var(--ink)}
 .callout p:last-child{margin-bottom:0}
-.callout-info{background:#eff6ff;border-color:#3b82f6;color:#1e40af}
-.callout-warn{background:#fffbeb;border-color:var(--amber);color:#92400e}
-.callout-danger{background:#fef2f2;border-color:var(--red);color:#991b1b}
-.callout-tip{background:#ecfdf5;border-color:var(--green);color:#065f46}
+.callout-info{background:var(--mist-100);border-color:var(--mist)}
+.callout-tip{background:var(--teal-wash);border-color:var(--teal)}
+.callout-warn{background:var(--clay-100);border-color:var(--clay)}
+.callout-danger{background:var(--ink);border-color:var(--ink)}
+.callout-danger p,.callout-danger strong,.callout-danger a{color:var(--white)}
 
-/* ── STEP LIST ─────────────────────────────────────────── */
-.steps{counter-reset:step;list-style:none;padding-left:0;margin:16px 0 24px}
-.steps li{
-  counter-increment:step;padding:12px 0 12px 48px;position:relative;
-  font-size:14px;color:var(--text-mid);border-left:2px solid var(--border);
-  margin-left:16px;
-}
-.steps li::before{
-  content:counter(step);position:absolute;left:-15px;top:10px;
-  width:28px;height:28px;border-radius:50%;
-  background:var(--navy);color:var(--white);
-  font-size:12px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;
-}
-.steps li:last-child{border-left-color:transparent}
+.steps{counter-reset:step;list-style:none;padding-left:0 !important;margin:var(--space-4) 0 var(--space-6)}
+.steps li{counter-increment:step;padding:var(--space-3) 0 var(--space-3) var(--space-12);position:relative;font-size:15px;line-height:23px;border-left:2px solid var(--clay);margin-left:var(--space-4);margin-bottom:0}
+.steps li::before{content:counter(step);position:absolute;left:-15px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--white);font-size:13px;line-height:28px;text-align:center}
+.steps li:last-child{border-left-color:var(--paper)}
 
-/* ── SETTINGS TABLE ────────────────────────────────────── */
-.settings-table{
-  width:100%;border-collapse:collapse;margin:16px 0 24px;
-  font-size:13px;
-}
-.settings-table th{
-  text-align:left;padding:10px 12px;font-size:10px;
-  letter-spacing:.5px;text-transform:uppercase;color:var(--text-faint);
-  border-bottom:2px solid var(--border);font-weight:600;
-  background:var(--bg-warm);white-space:nowrap;
-}
-.settings-table td{
-  padding:8px 12px;border-bottom:1px solid var(--border-light);
-  color:var(--text-mid);vertical-align:top;
-}
-.settings-table tr:hover td{background:var(--bg-warm)}
-.settings-table code{font-size:11px;white-space:nowrap}
-.settings-table .type{
-  font-family:'JetBrains Mono',monospace;font-size:11px;
-  color:var(--green-dark);
-}
+.back-to-top{position:fixed;bottom:var(--space-8);right:var(--space-8);z-index:150;width:44px;height:44px;border-radius:50%;background:var(--ice);color:var(--ink);border:1px solid var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s,background .2s;pointer-events:none}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.back-to-top:hover{background:var(--azure)}
 
-/* ── BACK TO TOP ───────────────────────────────────────── */
-.back-to-top{
-  position:fixed;bottom:32px;right:32px;z-index:150;
-  width:44px;height:44px;border-radius:50%;
-  background:var(--navy);color:var(--white);
-  border:none;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 12px rgba(0,0,0,.15);
-  opacity:0;transform:translateY(20px);
-  transition:opacity .3s,transform .3s,background .2s;
-  pointer-events:none;
-}
-.back-to-top.visible{
-  opacity:1;transform:translateY(0);pointer-events:auto;
-}
-.back-to-top:hover{background:var(--green-dark)}
+footer{background:var(--ink);color:var(--white);padding:var(--space-12) var(--space-16);margin-left:var(--sidebar-w)}
+.footer-inner{max-width:820px;background:var(--ink-panel);border-radius:var(--radius-xl);padding:var(--space-8)}
+.footer-brand{font-size:20px;line-height:26px;letter-spacing:-.4px;margin-bottom:var(--space-3)}
+.footer-copy{font-size:13px;line-height:20px;color:var(--mist)}
+.footer-copy a{color:var(--white)}
 
-/* ── FOOTER ────────────────────────────────────────────── */
-footer{
-  background:var(--navy-deep);padding:48px 24px;
-  border-top:1px solid rgba(255,255,255,.06);
-  margin-left:var(--sidebar-w);
-}
-.footer-inner{
-  max-width:860px;margin:0 auto;
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:16px;
-}
-.footer-brand{
-  font-family:'Instrument Serif',serif;font-size:16px;color:rgba(255,255,255,.4);
-}
-.footer-copy{
-  width:100%;text-align:center;margin-top:24px;padding-top:24px;
-  border-top:1px solid rgba(255,255,255,.06);
-  font-size:12px;color:rgba(255,255,255,.2);
-}
-.footer-copy a{color:rgba(255,255,255,.45);text-decoration:underline}
+.sidebar-overlay{display:none;position:fixed;inset:0;z-index:99;background:rgba(20,52,59,.4)}
 
-/* ── SIDEBAR OVERLAY (mobile) ──────────────────────────── */
-.sidebar-overlay{
-  display:none;position:fixed;inset:0;z-index:99;
-  background:rgba(0,0,0,.4);backdrop-filter:blur(2px);
-}
-
-/* ── MOBILE ────────────────────────────────────────────── */
 @media(max-width:900px){
-  .sidebar{
-    transform:translateX(-100%);
-    z-index:150;width:280px;
-    box-shadow:4px 0 24px rgba(0,0,0,.15);
-  }
+  .nav-links,.nav-cta{display:none}
+  .nav-inner{justify-content:space-between}
+  .hamburger{display:block}
+  .sidebar{transform:translateX(-100%);z-index:150;box-shadow:var(--shadow-card)}
   .sidebar.open{transform:translateX(0)}
   .sidebar-overlay.open{display:block}
-  .content{margin-left:0;padding:32px 20px 80px;max-width:100%}
-  footer{margin-left:0}
-  .content h2{font-size:24px}
+  .content{margin-left:0;padding:var(--space-8) 20px 80px;max-width:100%}
+  footer{margin-left:0;padding:var(--space-8) 20px}
+  .content h2{font-size:26px;line-height:30px;margin-top:var(--space-16)}
   .wiki-table,.settings-table{display:block;overflow-x:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important}
 }
 </style>
 </head>
@@ -338,14 +146,13 @@ footer{
      ═══════════════════════════════════════════════════════ -->
 <nav>
   <div class="nav-inner">
-    <a href="../index.html" class="nav-brand">Loose Lips <span>Sink Ships</span></a>
+    <a href="../index.html" class="nav-brand">Loose Lips Sink Ships</a>
     <ul class="nav-links">
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="#getting-started">Getting Started</a></li>
-      <li><a href="#enterprise-deployment">Enterprise</a></li>
+      <li><a href="#getting-started">Get started</a></li>
+      <li><a href="#enterprise-deployment">Deploy</a></li>
       <li><a href="#settings-reference">Settings</a></li>
-      <li><a href="#troubleshooting">Troubleshooting</a></li>
     </ul>
+    <a class="nav-cta" href="https://chromewebstore.google.com/detail/loose-lips-sink-ships/bkjmleaamcpimcnlgfcejocbfgbhgldp" target="_blank" rel="noopener">Add to Chrome</a>
     <button class="hamburger" id="hamburger-btn" aria-label="Toggle sidebar">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
@@ -529,6 +336,7 @@ footer{
       <li><a href="#console-locations">Console Locations</a></li>
       <li><a href="#common-errors">Common Errors</a></li>
       <li><a href="#performance">Performance</a></li>
+      <li><a href="#report-a-problem">Report a Problem</a></li>
     </ul>
   </div>
 
@@ -539,6 +347,14 @@ footer{
       <li><a href="#no-telemetry">No Telemetry</a></li>
       <li><a href="#provably-secure">Redaction Output Design</a></li>
       <li><a href="#enterprise-security">Enterprise Security</a></li>
+      <li><a href="#security-assurance">Security Assurance</a></li>
+    </ul>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading" data-section="licence-terms">Pricing &amp; Licence</div>
+    <ul class="sidebar-links">
+      <li><a href="#licence-terms">Licence Terms</a></li>
     </ul>
   </div>
 
@@ -550,8 +366,8 @@ footer{
 <main class="content">
 <div class="content-inner">
 
-<h1>Support Wiki</h1>
-<p class="lead">Comprehensive documentation for the Loose Lips Sink Ships extension for Google Chrome and Microsoft Edge. Covers installation, configuration, enterprise deployment, and every setting available.</p>
+<h1>Install it, deploy it, and look up every setting</h1>
+<p class="lead">This is the reference for running Loose Lips Sink Ships on Google Chrome and Microsoft Edge. It covers installation, configuration, enterprise deployment and every setting, in that order.</p>
 
 <!-- ══════════════════════════════════════════════════════════════════
      1. GETTING STARTED
@@ -1762,6 +1578,9 @@ await LLSS_AzureAuth.signOut();</code></pre>
 </ul>
 
 
+<h3 id="report-a-problem">Report a Problem or Request a Feature</h3>
+<p>Open an issue on the <a href="https://github.com/bmaidev/looselipssinkships.extension/issues">GitHub Issues</a> page. For a bug, enable debug logging (Settings &rarr; Troubleshooting) and include the console output. Privacy questions go to the same place.</p>
+
 <!-- ══════════════════════════════════════════════════════════════════
      16. SECURITY & PRIVACY
      ══════════════════════════════════════════════════════════════════ -->
@@ -1803,6 +1622,289 @@ await LLSS_AzureAuth.signOut();</code></pre>
 </ul>
 
 
+<!-- Security assurance: converted from SECURITY_ASSURANCE.md -->
+<h2 id="security-assurance">Security Assurance and Threat Model</h2>
+<p>Status: engineering baseline for version 4.6.0, updated 17 October 2026.</p>
+<p>This document defines what Loose Lips Sink Ships protects, where its trust
+boundaries sit, and what must surround it in a high-assurance deployment. It is
+not a certification, penetration-test report, IRAP assessment, or claim of
+equivalence with an Australian Defence classified environment.</p>
+<h3>Security objective</h3>
+<p>Reduce accidental disclosure of configured PII types through supported browser
+text submissions and file uploads. Prefer local processing, make external data
+flows explicit, and fail closed when a file cannot be completely inspected or a
+redacted replacement cannot be produced.</p>
+<p>The extension is a last-mile control. It is not a browser network firewall,
+endpoint DLP suite, malware defence, document-classification authority, or a
+replacement for access control and user training.</p>
+<h3>Protected assets and trust boundaries</h3>
+<p>Protected assets include text entered into guarded fields, document contents,
+in-memory reversible-token mappings, configured provider credentials, delegated
+OAuth tokens, and redacted output files.</p>
+<p>Trust boundaries are:</p>
+<ol>
+<li>Host page to isolated content script. The page is untrusted and may modify
+   its DOM, synthesize events, or transmit data independently of a form submit.</li>
+<li>Content script to extension service worker. Only a narrow settings view is
+   returned to content scripts; provider credentials remain in trusted extension
+   contexts.</li>
+<li>Service worker to offscreen document. Raw document/audio bytes can cross this
+   internal boundary for local Canvas, OCR, PDF, or on-device-model processing.</li>
+<li>Extension to configured providers. No hosted/cloud provider is enabled by
+   default. Enabling one creates an explicit external processing boundary.</li>
+<li>Extension to optional OCR service. The service receives document bytes and
+   returns extracted text/bounding boxes. It therefore handles sensitive data
+   even though PII classification remains in the extension.</li>
+</ol>
+<h3>Secure-by-default controls</h3>
+<ul>
+<li>Manifest V3, no remotely hosted scripts, restrictive extension-page CSP, and
+  no persistent blanket host permission. HTTPS/loopback origins are requested at
+  runtime only when a user configures a network feature.</li>
+<li>Local, managed, and sync storage are restricted to trusted extension contexts
+  where the browser implements <code>storage.setAccessLevel</code>.</li>
+<li>Browser AI output is followed by a mandatory deterministic scan. Malformed or
+  unsafe model output cannot replace the deterministic result.</li>
+<li>A browser-managed model is not treated as ready while it is merely downloadable
+  or downloading. Its first-time setup is user-initiated, exposes download
+  progress, creates no content prompt, and releases the verification session.</li>
+<li>Submit and upload listeners register at <code>document_start</code> and begin in a
+  fail-closed state while settings and site classification load.</li>
+<li>Upload bypass is disabled, unsupported types are blocked, and the browser
+  pipeline has a 25 MiB hard limit. ZIP entry count, expanded size, compression
+  ratio, path, encryption, and method are validated.</li>
+<li>Image and scanned-PDF redaction is released only when every detected match can
+  be mapped to a pixel region. If a match cannot be mapped, the pipeline returns
+  a safe text output instead of a partially redacted visual file. Successfully
+  inspected files with no configured matches retain their original bytes.</li>
+<li>OAuth uses Authorization Code with PKCE and validates state, nonce, audience,
+  tenant, and expiry. Public extension clients do not accept a client secret.</li>
+<li>Hosted and Azure endpoints require HTTPS, except explicit loopback development
+  endpoints. Azure resource URLs are constrained to expected Microsoft service
+  domains and configured storage containers. Azure document jobs use unpredictable
+  per-job blob names to avoid cross-user collisions.</li>
+<li>The optional Microsoft sensitivity-label gate reads embedded DOCX/XLSX label
+  metadata locally. It does not send files to Graph or claim to classify unlabeled
+  content.</li>
+<li>Remote policy requires HTTPS (loopback excepted), rejects redirects and
+  credentials, is size/time bounded, cannot define providers or debugging, and
+  cannot weaken fail-closed upload settings.</li>
+<li>Reversible-token mappings are memory-only, never restored into a host page,
+  and capped at 1,000 originals per tab before falling back to an irreversible
+  placeholder.</li>
+<li>Optional OCR service requires a mounted 32+ character bearer-key secret,
+  disables API docs, uses constant-time credential comparison, bounds the raw
+  request before multipart parsing, validates signatures and resource limits,
+  processes PDFs one page at a time, runs as a non-root container user, and is
+  bound to loopback by the supplied Compose profile.</li>
+</ul>
+<h3>Reliability, performance, and interaction controls</h3>
+<ul>
+<li>Binary document and audio messages use a bounded chunked base64 codec rather
+  than expanding every byte into a JavaScript number array. File size is checked
+  before <code>arrayBuffer()</code> allocation on user-facing upload paths.</li>
+<li>Document work is serialized through one active job and at most one queued job.
+  This matches the singleton offscreen renderer, prevents cross-document cache
+  corruption, and bounds peak OCR/PDF memory pressure.</li>
+<li>Offscreen requests, hosted providers, Azure polling/downloads, model sessions,
+  OAuth, and remote configuration all have explicit time or size bounds. Completed
+  offscreen results expire instead of accumulating for the browser session.</li>
+<li>The OCR service processes PDF pages incrementally and its supplied container
+  limits request concurrency, memory, CPU, processes, privileges, and keep-alive
+  duration.</li>
+<li>Text replacement uses the native input setter and verifies that the page's
+  framework accepted the new value. A synchronous rollback is treated as a
+  failed redaction rather than permitting a send with the original text.</li>
+<li>User-facing workflows expose progress and failure states, prevent queue mutation
+  during processing, restore focus after dialogs, trap keyboard focus in modal
+  decisions, support reduced-motion preferences, and announce state changes to
+  assistive technology. The Local AI readiness test uses a fixed synthetic value;
+  its copyable support report excludes page content, URLs, settings, account data,
+  extension identifiers, and device identifiers.</li>
+</ul>
+<p>These controls reduce avoidable latency, memory amplification, race conditions,
+and unsafe user recovery paths. They are not a substitute for load testing with
+representative fleet hardware and documents.</p>
+<h3>Important residual risks</h3>
+<ul>
+<li>Detection is not perfect. New identifiers, unusual formatting, OCR errors,
+  handwriting, adversarial text, and ambiguous names can produce false negatives
+  or false positives. Deterministic patterns and language models are not proofs.</li>
+<li>A website can observe keystrokes, clipboard events, or DOM values before the
+  extension's submit-time redaction and can send its own <code>fetch</code>, WebSocket,
+  beacon, or media traffic. The extension does not mediate every network request.</li>
+<li>Browser-internal pages and other restricted origins cannot be protected by an
+  extension. Closed shadow roots and browser/site UI changes can also prevent DOM
+  interception.</li>
+<li>Native site dictation suppression and microphone-risk detection are heuristic.
+  Recording audio is not proof it was uploaded, while uninstrumented capture paths
+  may not be detected.</li>
+<li>Configuring hosted, Azure, remote-policy, or OCR endpoints authorises
+  corresponding network traffic. Their operators, retention policies, tenant
+  controls, certificates, and incident response remain deployment responsibilities.</li>
+<li>Azure native document mode writes source and redacted blobs to the configured
+  containers. Deploy short-lived SAS credentials or managed identity plus storage
+  lifecycle/deletion policy; the extension does not delete those service-side blobs.</li>
+<li>Local browser/OS compromise, malicious extensions, administrator compromise,
+  screen capture, side channels, and physical access are outside this control's
+  security boundary.</li>
+<li>Redacted output can retain contextual or non-configured sensitive information.
+  Organisations must validate output against their classification and release
+  process rather than relying only on match counts.</li>
+</ul>
+<h3>High-assurance deployment profile</h3>
+<p>For government, health, legal, or community-sector sensitive workloads:</p>
+<ul>
+<li>Force-install the signed store package and pin a minimum version through Edge
+  or Chrome enterprise policy.</li>
+<li>Lock AI chat, submit, and upload guards. Keep <code>allowBypass: false</code>,
+  <code>blockUnsupported: true</code>, and limit activation to approved sites only when a
+  separate control blocks all other destinations.</li>
+<li>Prefer local deterministic processing for data that must not cross the device
+  boundary. Treat any enabled provider or OCR service as a sensitive-data system.</li>
+<li>Use Entra Conditional Access, least-privilege app registrations, managed
+  identities, short token lifetimes, audited sign-in, and organisation-controlled
+  endpoints. Do not embed client secrets in an extension.</li>
+<li>Combine the extension with egress filtering/SWG, endpoint DLP, browser URL
+  policy, sensitivity labels, device compliance, patch management, central
+  logging, user training, and an incident-response path.</li>
+<li>Pilot with representative documents and sites. Test every protected site after
+  browser or site UI updates and treat a failed guard as a release blocker.</li>
+<li>Commission independent source review and penetration testing. For Australian
+  Government use, map the complete deployment—not just this extension—to the
+  current ISM and obtain the assessment/authorisation appropriate to the data.</li>
+</ul>
+<h3>Verification gates</h3>
+<p>Repository CI is designed to fail on JavaScript syntax errors, test failures,
+npm or Python dependency advisories, fixed high/critical container findings,
+invalid Chrome/Edge packages, missing package resources, browser-API drift,
+Python import failures, or an unbuildable OCR container. It also emits a
+CycloneDX container SBOM. Dependencies, scanner images, and GitHub Actions are
+locked; automated update checks are configured.</p>
+<p>These gates provide repeatable engineering evidence. They do not replace runtime
+browser tests on managed Windows devices, store review, SAST/DAST, fuzzing,
+penetration testing, privacy impact assessment, or operational accreditation.</p>
+<p>Report vulnerabilities privately as described in <code>SECURITY.md</code> in the repository.</p>
+<h4>Dependency-alert reconciliation — 17 October 2026</h4>
+<p>GitHub currently reports six open root npm alerts: three for js-yaml, and one
+each for baseline-browser-mapping, browserslist and brace-expansion. The current
+committed lockfile resolves js-yaml 5.5.0, baseline-browser-mapping 2.11.29,
+browserslist 4.29.3, and brace-expansion 5.0.12/2.1.7, outside the vulnerable
+ranges supplied by those alerts. <code>npm ls</code> agrees with the lock; a fresh registry
+<code>npm audit --json</code> reports zero known vulnerabilities (317 dependencies, all
+non-root packages development dependencies). No alerts were dismissed and no
+dependency versions were changed during this reconciliation. GitHub's open-alert
+state remains unresolved; these checks do not certify vendored code, Python,
+containers, model/runtime build dependencies or the absence of unknown flaws.</p>
+
+<!-- Licence terms: converted from COMMERCIAL-LICENCE.md -->
+<h2 id="licence-terms">Loose Lips Sink Ships: licence terms for official builds</h2>
+<div class="callout callout-warn">
+<p><strong>Draft for legal review. These terms are not in force.</strong> They record what
+Black Mountain AI intends, in plain words, so a lawyer can turn them into
+binding terms. Until that is done and the terms ship with the official
+builds, the only licence that applies is the
+<a href="https://fsl.software/">Functional Source License</a>.</p>
+</div>
+<p>Licensor: Black Mountain AI Pty Ltd (ABN 87 673 936 448).</p>
+<h3>1. Two things, two licences</h3>
+<ol>
+<li><strong>The source code</strong> in this repository is licensed under the
+   <a href="https://fsl.software/">Functional Source License, Version 1.1, MIT Future License</a>
+   (FSL-1.1-MIT). Nothing here changes that.</li>
+<li><strong>The official builds</strong> are the packaged extension that Black Mountain AI
+   publishes on the Chrome Web Store and Microsoft Edge Add-ons, and the
+   release packages it distributes for managed deployment. These terms apply
+   to the official builds.</li>
+</ol>
+<h3>2. Registered charities use it free</h3>
+<p>We support the not-for-profit and charity sector by making Loose Lips Sink
+Ships free to use, so that charities can protect the people they are entrusted
+to protect.</p>
+<p>A <strong>registered charity</strong> is an entity registered with the Australian Charities
+and Not-for-profits Commission under the <em>Australian Charities and
+Not-for-profits Commission Act 2012</em> (Cth) and shown as registered on the ACNC
+Charity Register.</p>
+<p>A registered charity may use the official builds at no charge:</p>
+<ul>
+<li>for any number of people working for the charity, paid or volunteer;</li>
+<li>with every feature;</li>
+<li>for as long as it stays registered.</li>
+</ul>
+<p>A charity that loses its registration has 90 days to buy a licence or stop
+using the official builds.</p>
+<h3>3. Education providers have their own pricing</h3>
+<p>The free grant in section 2 does not apply to an education provider, even if
+it is a registered charity. An <strong>education provider</strong> is:</p>
+<ul>
+<li>a school;</li>
+<li>a university or other higher education provider registered with the Tertiary
+  Education Quality and Standards Agency;</li>
+<li>a TAFE or other training organisation registered with the Australian Skills
+  Quality Authority or a state training regulator.</li>
+</ul>
+<p>Education providers are licensed at education pricing, agreed with Black
+Mountain AI.</p>
+<h3>4. Everyone else needs a paid licence</h3>
+<p>Any other organisation, including a business or a government agency, may use
+the official builds only under a paid licence.</p>
+<table class="wiki-table">
+<thead>
+<tr>
+<th>People covered by the licence</th>
+<th>Price per person, per year (AUD, excluding GST)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50 to 999</td>
+<td>A$40.80</td>
+</tr>
+<tr>
+<td>1,000 to 4,999</td>
+<td>A$30.60</td>
+</tr>
+<tr>
+<td>5,000 or more</td>
+<td>A$21.25</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The minimum licence is 50 people.</li>
+<li>A "person" is someone who has the official build installed in a browser
+  profile they use for the organisation's work.</li>
+<li>Licences run for 12 months and are paid annually in advance.</li>
+</ul>
+<h3>5. What these terms do not change</h3>
+<ul>
+<li><strong>Your rights under the FSL.</strong> The FSL lets any organisation copy, modify and
+  run the source code for its own internal use. An organisation that builds
+  the extension from source and runs it internally is acting under the FSL,
+  not under these terms, and owes nothing under section 4.</li>
+<li><strong>Earlier versions.</strong> Every version published before these terms take effect
+  stays under the FSL alone, and each becomes MIT licensed two years after it
+  was published.</li>
+<li><strong>Competing use.</strong> Selling the Software, or a substantially similar product
+  or service, in competition with Black Mountain AI is not permitted under the
+  FSL and is not permitted under these terms.</li>
+</ul>
+<h3>6. Points for the lawyer to settle</h3>
+<ol>
+<li>Section 5 means payment under section 4 is owed only for the official
+   builds. If payment should be owed for any use by a non-charity, the FSL is
+   the wrong licence for future versions.</li>
+<li>The official packages currently include <code>LICENSE.md</code> (the FSL). They would
+   need to include these terms, and say which document governs the package.</li>
+<li>Not-for-profits that are not charities, such as many sporting and social
+   clubs, are not on the ACNC register and are not covered by section 2.</li>
+<li>Individuals using the extension for themselves are not addressed.</li>
+<li>Charities registered outside Australia are not addressed.</li>
+<li>How a charity shows it is registered, and how a paid licence is recorded,
+   without the extension contacting a server.</li>
+<li>Warranty, liability, support and termination terms for paid licences.</li>
+</ol>
+
 </div><!-- /content-inner -->
 </main>
 
@@ -1811,7 +1913,7 @@ await LLSS_AzureAuth.signOut();</code></pre>
      ═══════════════════════════════════════════════════════ -->
 <footer>
   <div class="footer-inner">
-    <div class="footer-brand">Loose Lips Sink Ships &mdash; Support Wiki</div>
+    <div class="footer-brand">Loose Lips Sink Ships</div>
     <div class="footer-copy">
       A product of <a href="https://blackmountainai.com.au">Black Mountain AI</a> &middot; Functional Source License (FSL-1.1-MIT) &middot; Built for Australian government and enterprise environments.
     </div>

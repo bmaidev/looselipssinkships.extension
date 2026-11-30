@@ -49,6 +49,14 @@ describe("matchesPattern", () => {
     )).toBe(false);
   });
 
+  test("matches several wildcards in order from the start of the URL", () => {
+    const pattern = "https://*.agency.gov.au/app/*/edit";
+    expect(matchesPattern("https://portal.agency.gov.au/app/42/edit", pattern)).toBe(true);
+    expect(matchesPattern("https://portal.agency.gov.au/app/42/edit?x=1", pattern)).toBe(true);
+    expect(matchesPattern("https://portal.agency.gov.au/edit/42/app", pattern)).toBe(false);
+    expect(matchesPattern("http://evil.example/https://portal.agency.gov.au/app/42/edit", pattern)).toBe(false);
+  });
+
   test("treats URL glob metacharacters literally except for asterisks", () => {
     expect(matchesPattern(
       "https://portal.agency.gov.au/app.v2/page",

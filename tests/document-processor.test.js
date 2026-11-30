@@ -47,6 +47,31 @@ describe("detectContentType", () => {
 });
 
 describe("extractHtmlText", () => {
+  test("removes scripts whose end tag has spaces or attributes", () => {
+    const text = extractHtmlText('<p>Keep</p><script>secret()</script ><style>.a{}</style\tx="y">');
+    expect(text).toBe("Keep");
+  });
+
+  test("removes markup that only forms after an inner element is stripped", () => {
+    const text = extractHtmlText("<scr<script>x</script>ipt>hidden()</script><p>Keep</p>");
+    expect(text).not.toContain("<script");
+    expect(text).toContain("Keep");
+  });
+
+  test("decodes each entity once", () => {
+    expect(extractHtmlText("<p>a &amp;lt; b &lt; c &amp;amp; d</p>")).toBe("a &lt; b < c &amp; d");
+  });
+
+  test("fails closed on markup built to need many stripping passes", () => {
+    const nest = (levels) => {
+      let html = "<script>x</script>";
+      for (let i = 0; i < levels; i++) html = "<scr" + html + "ipt>y</script>";
+      return html;
+    };
+    expect(extractHtmlText(nest(5) + "<p>Keep</p>")).toBe("Keep");
+    expect(() => extractHtmlText(nest(40))).toThrow(/nested too deeply/);
+  });
+
   test("strips HTML tags", () => {
     const html = "<p>Hello <strong>World</strong></p>";
     const text = extractHtmlText(html);

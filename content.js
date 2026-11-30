@@ -764,12 +764,6 @@
     closeBtn.focus();
   }
 
-  function escapeHtml(str) {
-    const div = document.createElement("div");
-    div.textContent = str;
-    return div.innerHTML;
-  }
-
   // ── Attach to textarea ───────────────────────────────────────────────────
 
   function attachToTextarea(textarea) {
@@ -1966,14 +1960,20 @@
         <p class="llss-confirm-body">
           ${files.length} file(s) will be uploaded. Would you like to check for PII first?
         </p>
-        <ul class="llss-confirm-files">
-          ${files.map((f) => `<li>${escapeHtml(f.name)} (${formatSize(f.size)})</li>`).join("")}
-        </ul>
+        <ul class="llss-confirm-files"></ul>
         <div class="llss-confirm-actions">
           <button class="llss-result-btn" data-action="skip">${allowBypass ? "Upload Original" : "Cancel Upload"}</button>
           <button class="llss-result-btn llss-result-btn-close" data-action="redact">Check &amp; Redact</button>
         </div>
       `;
+
+      // File names come from the page, so add them as text, never as markup.
+      const fileListEl = dialog.querySelector(".llss-confirm-files");
+      for (const f of files) {
+        const item = document.createElement("li");
+        item.textContent = `${f.name} (${formatSize(f.size)})`;
+        fileListEl.appendChild(item);
+      }
 
       const finish = (value) => {
         document.removeEventListener("keydown", onKeyDown, true);
